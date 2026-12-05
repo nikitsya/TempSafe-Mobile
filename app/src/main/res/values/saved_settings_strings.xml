@@ -6,4 +6,8 @@
     <string name="saved_reading_temperature">%1$.1f °C</string>
     <string name="settings_title">Settings</string>
     <string name="settings_dark_theme">Dark theme</string>
+    <string name="readings_storage_error">Could not access saved readings. Please try again.</string>
+    <string name="theme_storage_error">Could not access theme settings. Please try again.</string>
+    <string name="storage_error_retry">Retry</string>
+    <string name="storage_error_dismiss">Dismiss</string>
 </resources>

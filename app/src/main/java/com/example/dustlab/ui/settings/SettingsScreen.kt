@@ -5,6 +5,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -19,12 +20,21 @@ import com.example.dustlab.ui.theme.TempSafeTheme
 fun SettingsScreen(
     darkTheme: Boolean,
     onDarkThemeChange: (Boolean) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    hasError: Boolean = false,
+    loadingFailed: Boolean = false,
+    onErrorAction: () -> Unit = {}
 ) {
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         Column(modifier = Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(24.dp)) {
             Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineMedium)
             Spacer(Modifier.height(16.dp))
+            if (hasError) {
+                Text(stringResource(R.string.theme_storage_error), color = MaterialTheme.colorScheme.error)
+                TextButton(onClick = onErrorAction) {
+                    Text(stringResource(if (loadingFailed) R.string.storage_error_retry else R.string.storage_error_dismiss))
+                }
+            }
             Row(
                 modifier = Modifier.fillMaxWidth().toggleable(
                     value = darkTheme,

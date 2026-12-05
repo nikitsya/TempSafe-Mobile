@@ -12,7 +12,10 @@ fun SavedReadingsDestination(viewModel: SavedReadingsViewModel, modifier: Modifi
     SavedReadingsScreen(
         readings = viewModel.readings,
         onDelete = viewModel::deleteReading,
-        modifier = modifier
+        modifier = modifier,
+        hasError = viewModel.readingsError,
+        loadingFailed = viewModel.readingsLoadingFailed,
+        onErrorAction = if (viewModel.readingsLoadingFailed) viewModel::retryLoadingReadings else viewModel::dismissReadingsError
     )
 }
 
@@ -21,6 +24,9 @@ fun SettingsDestination(viewModel: SavedReadingsViewModel, modifier: Modifier = 
     SettingsScreen(
         darkTheme = viewModel.darkTheme,
         onDarkThemeChange = viewModel::updateDarkTheme,
-        modifier = modifier
+        modifier = modifier,
+        hasError = viewModel.themeError,
+        loadingFailed = viewModel.themeLoadingFailed,
+        onErrorAction = if (viewModel.themeLoadingFailed) viewModel::retryLoadingTheme else viewModel::dismissThemeError
     )
 }

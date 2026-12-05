@@ -23,15 +23,24 @@ import java.util.Date
 fun SavedReadingsScreen(
     readings: List<TemperatureReading>,
     onDelete: (TemperatureReading) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    hasError: Boolean = false,
+    loadingFailed: Boolean = false,
+    onErrorAction: () -> Unit = {}
 ) {
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         Column(modifier = Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(24.dp)) {
             Text(stringResource(R.string.saved_readings_title), style = MaterialTheme.typography.headlineMedium)
             Spacer(Modifier.height(16.dp))
-            if (readings.isEmpty()) {
+            if (hasError) {
+                Text(stringResource(R.string.readings_storage_error), color = MaterialTheme.colorScheme.error)
+                TextButton(onClick = onErrorAction) {
+                    Text(stringResource(if (loadingFailed) R.string.storage_error_retry else R.string.storage_error_dismiss))
+                }
+            }
+            if (readings.isEmpty() && !loadingFailed) {
                 Text(stringResource(R.string.saved_readings_empty))
-            } else {
+            } else if (readings.isNotEmpty()) {
                 LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     items(readings, key = { it.id }) { reading ->
                         val recordedAt = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT)
