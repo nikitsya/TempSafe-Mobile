@@ -13,6 +13,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.tempsafemobile.ui.SavedReadingsDestination
+import com.example.tempsafemobile.ui.SettingsDestination
 import com.example.tempsafemobile.ui.dashboard.DashboardScreen
 import com.example.tempsafemobile.ui.dashboard.DashboardViewModel
 import com.example.tempsafemobile.ui.saved.SavedReadingsViewModel
@@ -27,7 +28,7 @@ class MainActivity : ComponentActivity() {
             val dashboardViewModel: DashboardViewModel = viewModel()
             val savedViewModel: SavedReadingsViewModel = viewModel()
 
-            TempSafeTheme {
+            TempSafeTheme(darkTheme = savedViewModel.darkTheme) {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     NavHost(
                         navController = navController,
@@ -40,12 +41,19 @@ class MainActivity : ComponentActivity() {
                                 onNextSample = dashboardViewModel::showNextSample,
                                 onOpenSavedReadings = {
                                     navController.navigate("saved")
+                                },
+                                onOpenSettings = {
+                                    navController.navigate("settings")
                                 }
                             )
                         }
 
                         composable("saved") {
                             SavedReadingsDestination(viewModel = savedViewModel)
+                        }
+
+                        composable("settings") {
+                            SettingsDestination(viewModel = savedViewModel)
                         }
                     }
                 }
