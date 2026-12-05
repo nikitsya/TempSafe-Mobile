@@ -7,7 +7,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.dustlab.ui.theme.TempSafeTheme
 
 @Composable
 fun SettingsScreen(
@@ -28,5 +30,21 @@ fun SettingsScreen(
                 Switch(checked = darkTheme, onCheckedChange = onDarkThemeChange)
             }
         }
+    }
+}
+
+@Preview(showBackground = true, name = "Settings - light")
+@Composable
+private fun SettingsLightPreview() {
+    TempSafeTheme(darkTheme = false) {
+        SettingsScreen(darkTheme = false, onDarkThemeChange = {})
+    }
+}
+
+@Preview(showBackground = true, name = "Settings - dark")
+@Composable
+private fun SettingsDarkPreview() {
+    TempSafeTheme(darkTheme = true) {
+        SettingsScreen(darkTheme = true, onDarkThemeChange = {})
     }
 }
