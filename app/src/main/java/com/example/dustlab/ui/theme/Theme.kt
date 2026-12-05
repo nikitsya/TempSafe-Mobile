@@ -23,7 +23,7 @@ private val LightColorScheme = lightColorScheme(
 )
 
 @Composable
-fun DustLabTheme(
+fun TempSafeTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     // Dynamic colour is available on Android 12 and later.
     dynamicColor: Boolean = true,
