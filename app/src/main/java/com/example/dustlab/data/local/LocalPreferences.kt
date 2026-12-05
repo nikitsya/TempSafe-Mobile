@@ -11,7 +11,7 @@ class LocalPreferences(context: Context) {
         "tempsafe_preferences", Context.MODE_PRIVATE
     )
 
-    fun getReadings(): List<TemperatureReading> {
+    fun getReadings(failOnInvalidData: Boolean = false): List<TemperatureReading> {
         val json = preferences.getString(READINGS_KEY, "[]") ?: "[]"
         return try {
             val array = JSONArray(json)
@@ -27,6 +27,7 @@ class LocalPreferences(context: Context) {
             }
         } catch (error: org.json.JSONException) {
             android.util.Log.e("LocalPreferences", "Could not read saved readings", error)
+            if (failOnInvalidData) throw error
             emptyList()
         }
     }

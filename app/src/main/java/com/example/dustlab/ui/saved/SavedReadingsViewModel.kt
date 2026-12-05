@@ -6,16 +6,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.dustlab.data.local.LocalPreferences
+import com.example.dustlab.data.local.ReadingRepository
 import com.example.dustlab.data.local.ThemePreferences
 import com.example.dustlab.model.TemperatureReading
 import kotlinx.coroutines.launch
 
 class SavedReadingsViewModel(application: Application) : AndroidViewModel(application) {
-    private val storage = LocalPreferences(application)
+    private val storage = ReadingRepository(application)
     private val themePreferences = ThemePreferences(application)
 
-    var readings by mutableStateOf(storage.getReadings())
+    var readings by mutableStateOf(emptyList<TemperatureReading>())
         private set
 
     var darkTheme by mutableStateOf(false)
@@ -23,18 +23,20 @@ class SavedReadingsViewModel(application: Application) : AndroidViewModel(applic
 
     init {
         viewModelScope.launch {
+            storage.prepare()
+            storage.readings.collect { readings = it }
+        }
+        viewModelScope.launch {
             themePreferences.darkTheme.collect { darkTheme = it }
         }
     }
 
     fun saveReading(reading: TemperatureReading) {
-        storage.saveReading(reading)
-        readings = storage.getReadings()
+        viewModelScope.launch { storage.save(reading) }
     }
 
     fun deleteReading(reading: TemperatureReading) {
-        storage.deleteReading(reading.id)
-        readings = storage.getReadings()
+        viewModelScope.launch { storage.delete(reading.id) }
     }
 
     fun setDarkTheme(enabled: Boolean) {
