@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">TempSafe Mobile</string>
+    <string name="app_name">TempSafe-Mobile</string>
     <string name="dashboard_subtitle">Temperature overview</string>
     <string name="sample_data_label">Sample data</string>
     <string name="container_label">Container %1$s</string>

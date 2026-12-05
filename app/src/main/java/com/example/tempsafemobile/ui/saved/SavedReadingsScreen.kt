@@ -1,4 +1,4 @@
-package com.example.dustlab.ui.saved
+package com.example.tempsafemobile.ui.saved
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -13,9 +13,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.dustlab.R
-import com.example.dustlab.model.TemperatureReading
-import com.example.dustlab.ui.theme.TempSafeTheme
+import com.example.tempsafemobile.R
+import com.example.tempsafemobile.model.TemperatureReading
+import com.example.tempsafemobile.ui.theme.TempSafeTheme
 import java.text.DateFormat
 import java.util.Date
 

@@ -1,4 +1,4 @@
-package com.example.dustlab.ui.theme
+package com.example.tempsafemobile.ui.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme

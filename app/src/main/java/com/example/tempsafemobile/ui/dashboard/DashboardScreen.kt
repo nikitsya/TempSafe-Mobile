@@ -1,4 +1,4 @@
-package com.example.dustlab.ui.dashboard
+package com.example.tempsafemobile.ui.dashboard
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
@@ -36,10 +36,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.example.dustlab.R
-import com.example.dustlab.data.demo.DemoTemperatureReadings
-import com.example.dustlab.model.TemperatureReading
-import com.example.dustlab.ui.theme.TempSafeTheme
+import com.example.tempsafemobile.R
+import com.example.tempsafemobile.data.demo.DemoTemperatureReadings
+import com.example.tempsafemobile.model.TemperatureReading
+import com.example.tempsafemobile.ui.theme.TempSafeTheme
 import java.text.DateFormat
 import java.util.Date
 import java.util.Locale

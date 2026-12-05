@@ -1,4 +1,4 @@
-package com.example.dustlab.ui.saved
+package com.example.tempsafemobile.ui.saved
 
 import android.app.Application
 import android.util.Log
@@ -7,9 +7,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.dustlab.data.local.ReadingRepository
-import com.example.dustlab.data.local.ThemePreferences
-import com.example.dustlab.model.TemperatureReading
+import com.example.tempsafemobile.data.local.ReadingRepository
+import com.example.tempsafemobile.data.local.ThemePreferences
+import com.example.tempsafemobile.model.TemperatureReading
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch

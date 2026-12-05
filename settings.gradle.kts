@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "TempSafeMobile"
+rootProject.name = "TempSafe-Mobile"
 include(":app")

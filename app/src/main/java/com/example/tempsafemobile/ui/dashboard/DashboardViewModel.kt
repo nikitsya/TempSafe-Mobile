@@ -1,4 +1,4 @@
-package com.example.dustlab.ui.dashboard
+package com.example.tempsafemobile.ui.dashboard
 
 import android.util.Log
 import androidx.compose.runtime.getValue
@@ -6,8 +6,8 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
-import com.example.dustlab.data.demo.DemoTemperatureReadings
-import com.example.dustlab.model.TemperatureReading
+import com.example.tempsafemobile.data.demo.DemoTemperatureReadings
+import com.example.tempsafemobile.model.TemperatureReading
 
 class DashboardViewModel(private val savedStateHandle: SavedStateHandle) : ViewModel() {
     private val samples = DemoTemperatureReadings.readings

@@ -1,4 +1,4 @@
-# TempSafe Mobile
+# TempSafe-Mobile
 
 A simple Android app in development, inspired by the TempSafe temperature
 monitoring project.

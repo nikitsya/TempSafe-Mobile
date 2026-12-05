@@ -1,9 +1,9 @@
-package com.example.dustlab.data.local
+package com.example.tempsafemobile.data.local
 
 import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.example.dustlab.model.TemperatureReading
+import com.example.tempsafemobile.model.TemperatureReading
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals

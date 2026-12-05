@@ -1,7 +1,7 @@
-package com.example.dustlab.data.local
+package com.example.tempsafemobile.data.local
 
 import android.content.Context
-import com.example.dustlab.model.TemperatureReading
+import com.example.tempsafemobile.model.TemperatureReading
 import org.json.JSONArray
 import org.json.JSONObject
 

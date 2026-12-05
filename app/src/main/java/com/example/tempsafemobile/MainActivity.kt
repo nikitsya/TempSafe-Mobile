@@ -1,4 +1,4 @@
-package com.example.dustlab
+package com.example.tempsafemobile
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -12,11 +12,11 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.dustlab.ui.SavedReadingsDestination
-import com.example.dustlab.ui.dashboard.DashboardScreen
-import com.example.dustlab.ui.dashboard.DashboardViewModel
-import com.example.dustlab.ui.saved.SavedReadingsViewModel
-import com.example.dustlab.ui.theme.TempSafeTheme
+import com.example.tempsafemobile.ui.SavedReadingsDestination
+import com.example.tempsafemobile.ui.dashboard.DashboardScreen
+import com.example.tempsafemobile.ui.dashboard.DashboardViewModel
+import com.example.tempsafemobile.ui.saved.SavedReadingsViewModel
+import com.example.tempsafemobile.ui.theme.TempSafeTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

@@ -1,6 +1,6 @@
-package com.example.dustlab.data.demo
+package com.example.tempsafemobile.data.demo
 
-import com.example.dustlab.model.TemperatureReading
+import com.example.tempsafemobile.model.TemperatureReading
 
 object DemoTemperatureReadings {
     val readings = listOf(

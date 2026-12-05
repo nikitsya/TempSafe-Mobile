@@ -1,4 +1,4 @@
-package com.example.dustlab.model
+package com.example.tempsafemobile.model
 
 data class TemperatureReading(
     val id: String,

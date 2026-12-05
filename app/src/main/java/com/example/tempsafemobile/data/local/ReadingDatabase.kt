@@ -1,4 +1,4 @@
-package com.example.dustlab.data.local
+package com.example.tempsafemobile.data.local
 
 import android.content.Context
 import androidx.room.Dao
@@ -10,7 +10,7 @@ import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import com.example.dustlab.model.TemperatureReading
+import com.example.tempsafemobile.model.TemperatureReading
 import kotlinx.coroutines.flow.Flow
 
 @Entity(tableName = "readings")

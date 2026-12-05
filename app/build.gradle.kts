@@ -5,13 +5,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.dustlab"
+    namespace = "com.example.tempsafemobile"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.dustlab"
+        applicationId = "com.example.tempsafemobile"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
