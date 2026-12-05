@@ -5,7 +5,7 @@ import com.example.dustlab.model.TemperatureReading
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** Local storage for saved demonstration readings and the user's theme choice. */
+/** Local storage for saved demonstration readings. */
 class LocalPreferences(context: Context) {
     private val preferences = context.applicationContext.getSharedPreferences(
         "tempsafe_preferences", Context.MODE_PRIVATE
@@ -40,12 +40,6 @@ class LocalPreferences(context: Context) {
         writeReadings(getReadings().filterNot { it.id == id })
     }
 
-    fun getDarkTheme(): Boolean = preferences.getBoolean(DARK_THEME_KEY, false)
-
-    fun setDarkTheme(enabled: Boolean) {
-        preferences.edit().putBoolean(DARK_THEME_KEY, enabled).apply()
-    }
-
     private fun writeReadings(readings: List<TemperatureReading>) {
         val array = JSONArray()
         readings.forEach { reading ->
@@ -62,6 +56,5 @@ class LocalPreferences(context: Context) {
 
     private companion object {
         const val READINGS_KEY = "saved_readings"
-        const val DARK_THEME_KEY = "dark_theme"
     }
 }

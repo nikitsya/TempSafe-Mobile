@@ -24,8 +24,8 @@ savedViewModel.saveReading(reading)
 
 Saving the same reading ID again replaces the existing entry. The saved screen
 calls `deleteReading`, and the settings switch calls `setDarkTheme`.
-`LocalPreferences` stores both locally using SharedPreferences. Room and
-DataStore are not implemented.
+`LocalPreferences` stores readings using SharedPreferences. `ThemePreferences`
+stores the theme using DataStore. Room is not implemented yet.
 
 After connecting the app, check saving, deletion, theme changes and persistence
 after a full app restart. Also test both destinations on a phone and a larger
