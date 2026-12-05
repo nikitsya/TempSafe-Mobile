@@ -9,6 +9,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import com.example.dustlab.ui.dashboard.DashboardScreen
 import com.example.dustlab.ui.dashboard.DashboardViewModel
 import com.example.dustlab.ui.theme.TempSafeTheme
@@ -18,15 +21,23 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+            val navController = rememberNavController()
             val dashboardViewModel: DashboardViewModel = viewModel()
 
             TempSafeTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    DashboardScreen(
-                        reading = dashboardViewModel.reading,
-                        onNextSample = dashboardViewModel::showNextSample,
+                    NavHost(
+                        navController = navController,
+                        startDestination = "dashboard",
                         modifier = Modifier.padding(innerPadding)
-                    )
+                    ) {
+                        composable("dashboard") {
+                            DashboardScreen(
+                                reading = dashboardViewModel.reading,
+                                onNextSample = dashboardViewModel::showNextSample
+                            )
+                        }
+                    }
                 }
             }
         }
