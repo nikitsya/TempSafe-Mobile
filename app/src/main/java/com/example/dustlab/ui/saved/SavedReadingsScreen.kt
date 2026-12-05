@@ -7,14 +7,17 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.dustlab.R
 import com.example.dustlab.model.TemperatureReading
 import com.example.dustlab.ui.theme.TempSafeTheme
 import java.text.DateFormat
 import java.util.Date
-import java.util.Locale
 
 @Composable
 fun SavedReadingsScreen(
@@ -24,13 +27,16 @@ fun SavedReadingsScreen(
 ) {
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         Column(modifier = Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(24.dp)) {
-            Text("Saved readings", style = MaterialTheme.typography.headlineMedium)
+            Text(stringResource(R.string.saved_readings_title), style = MaterialTheme.typography.headlineMedium)
             Spacer(Modifier.height(16.dp))
             if (readings.isEmpty()) {
-                Text("No saved readings yet. Save a reading from the home screen.")
+                Text(stringResource(R.string.saved_readings_empty))
             } else {
                 LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     items(readings, key = { it.id }) { reading ->
+                        val recordedAt = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT)
+                            .format(Date(reading.timestamp))
+                        val deleteDescription = stringResource(R.string.saved_reading_delete_description, recordedAt)
                         Card(Modifier.fillMaxWidth()) {
                             Row(
                                 modifier = Modifier.fillMaxWidth().padding(16.dp),
@@ -38,12 +44,14 @@ fun SavedReadingsScreen(
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
                                 Column(Modifier.weight(1f)) {
-                                    Text(String.format(Locale.UK, "%.1f °C", reading.temperatureC),
+                                    Text(stringResource(R.string.saved_reading_temperature, reading.temperatureC),
                                         style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
-                                    Text(DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT)
-                                        .format(Date(reading.timestamp)))
+                                    Text(recordedAt)
                                 }
-                                TextButton(onClick = { onDelete(reading) }) { Text("Delete") }
+                                TextButton(
+                                    onClick = { onDelete(reading) },
+                                    modifier = Modifier.semantics { contentDescription = deleteDescription }
+                                ) { Text(stringResource(R.string.saved_reading_delete)) }
                             }
                         }
                     }
