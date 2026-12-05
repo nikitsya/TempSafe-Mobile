@@ -12,8 +12,10 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.dustlab.ui.SavedReadingsDestination
 import com.example.dustlab.ui.dashboard.DashboardScreen
 import com.example.dustlab.ui.dashboard.DashboardViewModel
+import com.example.dustlab.ui.saved.SavedReadingsViewModel
 import com.example.dustlab.ui.theme.TempSafeTheme
 
 class MainActivity : ComponentActivity() {
@@ -23,6 +25,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val navController = rememberNavController()
             val dashboardViewModel: DashboardViewModel = viewModel()
+            val savedViewModel: SavedReadingsViewModel = viewModel()
 
             TempSafeTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
@@ -34,8 +37,15 @@ class MainActivity : ComponentActivity() {
                         composable("dashboard") {
                             DashboardScreen(
                                 reading = dashboardViewModel.reading,
-                                onNextSample = dashboardViewModel::showNextSample
+                                onNextSample = dashboardViewModel::showNextSample,
+                                onOpenSavedReadings = {
+                                    navController.navigate("saved")
+                                }
                             )
+                        }
+
+                        composable("saved") {
+                            SavedReadingsDestination(viewModel = savedViewModel)
                         }
                     }
                 }

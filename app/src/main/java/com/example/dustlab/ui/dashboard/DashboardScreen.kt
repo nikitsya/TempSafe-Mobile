@@ -48,6 +48,7 @@ import java.util.Locale
 fun DashboardScreen(
     reading: TemperatureReading,
     onNextSample: () -> Unit,
+    onOpenSavedReadings: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var showDetails by rememberSaveable { mutableStateOf(false) }
@@ -103,6 +104,12 @@ fun DashboardScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(text = stringResource(R.string.next_sample))
+            }
+            TextButton(
+                onClick = onOpenSavedReadings,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(text = stringResource(R.string.saved_readings_title))
             }
             TextButton(
                 onClick = { showDetails = !showDetails },
@@ -165,7 +172,8 @@ private fun DashboardScreenPreview() {
         Surface {
             DashboardScreen(
                 reading = DemoTemperatureReadings.readings.first(),
-                onNextSample = {}
+                onNextSample = {},
+                onOpenSavedReadings = {}
             )
         }
     }
