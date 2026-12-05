@@ -11,6 +11,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import java.util.UUID
 
 @RunWith(AndroidJUnit4::class)
 class LocalStorageTest {
@@ -33,6 +34,30 @@ class LocalStorageTest {
             assertTrue(dao.observeReadings().first().isEmpty())
         } finally {
             database.close()
+        }
+    }
+
+    @Test
+    fun roomKeepsReadingAfterDatabaseIsReopened() = runBlocking {
+        val name = "test_readings_${UUID.randomUUID()}.db"
+        val reading = TemperatureReading("persistent-test", "box", 1234L, 4.5, null)
+        try {
+            val first = Room.databaseBuilder(context, ReadingDatabase::class.java, name).build()
+            try {
+                first.readingDao().save(ReadingEntity.fromReading(reading))
+            } finally {
+                first.close()
+            }
+
+            val reopened = Room.databaseBuilder(context, ReadingDatabase::class.java, name).build()
+            try {
+                val saved = reopened.readingDao().observeReadings().first().map { it.toReading() }
+                assertEquals(listOf(reading), saved)
+            } finally {
+                reopened.close()
+            }
+        } finally {
+            context.deleteDatabase(name)
         }
     }
 
