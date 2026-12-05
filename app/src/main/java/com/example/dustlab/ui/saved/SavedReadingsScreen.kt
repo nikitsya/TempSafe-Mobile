@@ -20,27 +20,29 @@ fun SavedReadingsScreen(
     onDelete: (TemperatureReading) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(modifier = modifier.fillMaxSize().padding(24.dp)) {
-        Text("Saved readings", style = MaterialTheme.typography.headlineMedium)
-        Spacer(Modifier.height(16.dp))
-        if (readings.isEmpty()) {
-            Text("No saved readings yet. Save a reading from the home screen.")
-        } else {
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                items(readings, key = { it.id }) { reading ->
-                    Card(Modifier.fillMaxWidth()) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth().padding(16.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Column(Modifier.weight(1f)) {
-                                Text(String.format(Locale.UK, "%.1f °C", reading.temperatureC),
-                                    style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
-                                Text(DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT)
-                                    .format(Date(reading.timestamp)))
+    Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        Column(modifier = Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(24.dp)) {
+            Text("Saved readings", style = MaterialTheme.typography.headlineMedium)
+            Spacer(Modifier.height(16.dp))
+            if (readings.isEmpty()) {
+                Text("No saved readings yet. Save a reading from the home screen.")
+            } else {
+                LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    items(readings, key = { it.id }) { reading ->
+                        Card(Modifier.fillMaxWidth()) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth().padding(16.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Column(Modifier.weight(1f)) {
+                                    Text(String.format(Locale.UK, "%.1f °C", reading.temperatureC),
+                                        style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+                                    Text(DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT)
+                                        .format(Date(reading.timestamp)))
+                                }
+                                TextButton(onClick = { onDelete(reading) }) { Text("Delete") }
                             }
-                            TextButton(onClick = { onDelete(reading) }) { Text("Delete") }
                         }
                     }
                 }
