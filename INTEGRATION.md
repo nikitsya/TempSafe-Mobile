@@ -23,7 +23,7 @@ savedViewModel.saveReading(reading)
 ```
 
 Saving the same reading ID again replaces the existing entry. The saved screen
-calls `deleteReading`, and the settings switch calls `setDarkTheme`.
+calls `deleteReading`, and the settings switch calls `updateDarkTheme`.
 Room stores readings, and `ThemePreferences` stores the theme using DataStore.
 Existing readings from the earlier SharedPreferences version are imported into
 Room once, without replacing entries that are already in the database.

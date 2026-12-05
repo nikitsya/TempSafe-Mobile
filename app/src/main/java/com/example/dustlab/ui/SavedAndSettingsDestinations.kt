@@ -20,7 +20,7 @@ fun SavedReadingsDestination(viewModel: SavedReadingsViewModel, modifier: Modifi
 fun SettingsDestination(viewModel: SavedReadingsViewModel, modifier: Modifier = Modifier) {
     SettingsScreen(
         darkTheme = viewModel.darkTheme,
-        onDarkThemeChange = viewModel::setDarkTheme,
+        onDarkThemeChange = viewModel::updateDarkTheme,
         modifier = modifier
     )
 }

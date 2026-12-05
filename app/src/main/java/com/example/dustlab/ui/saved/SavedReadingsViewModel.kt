@@ -39,7 +39,7 @@ class SavedReadingsViewModel(application: Application) : AndroidViewModel(applic
         viewModelScope.launch { storage.delete(reading.id) }
     }
 
-    fun setDarkTheme(enabled: Boolean) {
+    fun updateDarkTheme(enabled: Boolean) {
         viewModelScope.launch { themePreferences.setDarkTheme(enabled) }
     }
 }
