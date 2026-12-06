@@ -39,6 +39,7 @@ class MainActivity : ComponentActivity() {
                             DashboardScreen(
                                 reading = dashboardViewModel.reading,
                                 onNextSample = dashboardViewModel::showNextSample,
+                                onSaveReading = savedViewModel::saveReading,
                                 onOpenSavedReadings = {
                                     navController.navigate("saved")
                                 },
@@ -49,11 +50,11 @@ class MainActivity : ComponentActivity() {
                         }
 
                         composable("saved") {
-                            SavedReadingsDestination(viewModel = savedViewModel)
+                            SavedReadingsDestination(viewModel = savedViewModel, onBack = { navController.popBackStack() })
                         }
 
                         composable("settings") {
-                            SettingsDestination(viewModel = savedViewModel)
+                            SettingsDestination(viewModel = savedViewModel, onBack = { navController.popBackStack() })
                         }
                     }
                 }
