@@ -8,10 +8,11 @@ import com.example.tempsafemobile.ui.settings.SettingsScreen
 
 /** Use the same view model for the dashboard, saved readings, and settings. */
 @Composable
-fun SavedReadingsDestination(viewModel: SavedReadingsViewModel, modifier: Modifier = Modifier) {
+fun SavedReadingsDestination(viewModel: SavedReadingsViewModel, onBack: () -> Unit, modifier: Modifier = Modifier) {
     SavedReadingsScreen(
         readings = viewModel.readings,
         onDelete = viewModel::deleteReading,
+        onBack = onBack,
         modifier = modifier,
         hasError = viewModel.readingsError,
         loadingFailed = viewModel.readingsLoadingFailed,
@@ -20,10 +21,11 @@ fun SavedReadingsDestination(viewModel: SavedReadingsViewModel, modifier: Modifi
 }
 
 @Composable
-fun SettingsDestination(viewModel: SavedReadingsViewModel, modifier: Modifier = Modifier) {
+fun SettingsDestination(viewModel: SavedReadingsViewModel, onBack: () -> Unit, modifier: Modifier = Modifier) {
     SettingsScreen(
         darkTheme = viewModel.darkTheme,
         onDarkThemeChange = viewModel::updateDarkTheme,
+        onBack = onBack,
         modifier = modifier,
         hasError = viewModel.themeError,
         loadingFailed = viewModel.themeLoadingFailed,

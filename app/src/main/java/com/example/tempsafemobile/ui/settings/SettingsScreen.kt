@@ -20,6 +20,7 @@ import com.example.tempsafemobile.ui.theme.TempSafeTheme
 fun SettingsScreen(
     darkTheme: Boolean,
     onDarkThemeChange: (Boolean) -> Unit,
+    onBack: () -> Unit,
     modifier: Modifier = Modifier,
     hasError: Boolean = false,
     loadingFailed: Boolean = false,
@@ -27,6 +28,7 @@ fun SettingsScreen(
 ) {
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         Column(modifier = Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(24.dp)) {
+            TextButton(onClick = onBack) { Text(stringResource(R.string.back_to_dashboard)) }
             Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineMedium)
             Spacer(Modifier.height(16.dp))
             if (hasError) {
@@ -55,7 +57,7 @@ fun SettingsScreen(
 @Composable
 private fun SettingsLightPreview() {
     TempSafeTheme(darkTheme = false) {
-        SettingsScreen(darkTheme = false, onDarkThemeChange = {})
+        SettingsScreen(darkTheme = false, onDarkThemeChange = {}, onBack = {})
     }
 }
 
@@ -63,6 +65,6 @@ private fun SettingsLightPreview() {
 @Composable
 private fun SettingsDarkPreview() {
     TempSafeTheme(darkTheme = true) {
-        SettingsScreen(darkTheme = true, onDarkThemeChange = {})
+        SettingsScreen(darkTheme = true, onDarkThemeChange = {}, onBack = {})
     }
 }

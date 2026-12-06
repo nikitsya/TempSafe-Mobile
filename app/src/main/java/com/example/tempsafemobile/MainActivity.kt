@@ -50,11 +50,11 @@ class MainActivity : ComponentActivity() {
                         }
 
                         composable("saved") {
-                            SavedReadingsDestination(viewModel = savedViewModel)
+                            SavedReadingsDestination(viewModel = savedViewModel, onBack = { navController.popBackStack() })
                         }
 
                         composable("settings") {
-                            SettingsDestination(viewModel = savedViewModel)
+                            SettingsDestination(viewModel = savedViewModel, onBack = { navController.popBackStack() })
                         }
                     }
                 }
