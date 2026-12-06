@@ -12,4 +12,6 @@
     <string name="theme_storage_error">Could not access theme settings. Please try again.</string>
     <string name="storage_error_retry">Retry</string>
     <string name="storage_error_dismiss">Dismiss</string>
+    <string name="reading_saved">Reading saved</string>
+    <string name="reading_save_failed">Could not save reading. Please try again.</string>
 </resources>

@@ -75,17 +75,20 @@ class SavedReadingsViewModel(application: Application) : AndroidViewModel(applic
         }
     }
 
-    fun saveReading(reading: TemperatureReading) {
+    fun saveReading(reading: TemperatureReading, onResult: (Boolean) -> Unit) {
         viewModelScope.launch {
-            try {
+            val saved = try {
                 storage.save(reading)
                 if (!readingsLoadingFailed) readingsError = false
+                true
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
                 Log.e("SavedReadingsViewModel", "Could not save reading", error)
                 readingsError = true
+                false
             }
+            onResult(saved)
         }
     }
 
