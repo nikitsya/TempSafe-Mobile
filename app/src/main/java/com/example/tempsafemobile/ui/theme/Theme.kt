@@ -1,4 +1,4 @@
-package com.example.dustlab.ui.theme
+package com.example.tempsafemobile.ui.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -23,7 +23,7 @@ private val LightColorScheme = lightColorScheme(
 )
 
 @Composable
-fun DustLabTheme(
+fun TempSafeTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     // Dynamic colour is available on Android 12 and later.
     dynamicColor: Boolean = true,

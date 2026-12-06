@@ -1,3 +1,13 @@
 <resources>
-    <string name="app_name">DustLab</string>
+    <string name="app_name">TempSafe-Mobile</string>
+    <string name="dashboard_subtitle">Temperature overview</string>
+    <string name="sample_data_label">Sample data</string>
+    <string name="container_label">Container %1$s</string>
+    <string name="container_illustration">Illustration of the demo temperature container</string>
+    <string name="temperature_value">%1$.1f °C</string>
+    <string name="recorded_at">Recorded %1$s</string>
+    <string name="next_sample">Next sample</string>
+    <string name="show_reading_details">About these readings</string>
+    <string name="hide_reading_details">Hide details</string>
+    <string name="sample_data_explanation">These are example readings from one demo container. Next sample cycles through three examples. The recorded time belongs to the sample.</string>
 </resources>

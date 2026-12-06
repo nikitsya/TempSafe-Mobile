@@ -1,0 +1,122 @@
+package com.example.tempsafemobile.ui.saved
+
+import android.app.Application
+import android.util.Log
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.tempsafemobile.data.local.ReadingRepository
+import com.example.tempsafemobile.data.local.ThemePreferences
+import com.example.tempsafemobile.model.TemperatureReading
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+
+class SavedReadingsViewModel(application: Application) : AndroidViewModel(application) {
+    private val storage = ReadingRepository(application)
+    private val themePreferences = ThemePreferences(application)
+
+    var readings by mutableStateOf(emptyList<TemperatureReading>())
+        private set
+
+    var darkTheme by mutableStateOf(false)
+        private set
+
+    var readingsError by mutableStateOf(false)
+        private set
+    var readingsLoadingFailed by mutableStateOf(false)
+        private set
+    var themeError by mutableStateOf(false)
+        private set
+    var themeLoadingFailed by mutableStateOf(false)
+        private set
+    private var readingsJob: Job? = null
+    private var themeJob: Job? = null
+
+    init {
+        retryLoadingReadings()
+        retryLoadingTheme()
+    }
+
+    fun retryLoadingTheme() {
+        themeJob?.cancel()
+        themeError = false
+        themeLoadingFailed = false
+        themeJob = viewModelScope.launch {
+            try {
+                themePreferences.darkTheme.collect { darkTheme = it }
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                Log.e("SavedReadingsViewModel", "Could not load theme", error)
+                themeLoadingFailed = true
+                themeError = true
+            }
+        }
+    }
+
+    fun retryLoadingReadings() {
+        readingsJob?.cancel()
+        readingsError = false
+        readingsLoadingFailed = false
+        readingsJob = viewModelScope.launch {
+            try {
+                storage.prepare()
+                storage.readings.collect { readings = it }
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                Log.e("SavedReadingsViewModel", "Could not load readings", error)
+                readingsLoadingFailed = true
+                readingsError = true
+            }
+        }
+    }
+
+    fun saveReading(reading: TemperatureReading) {
+        viewModelScope.launch {
+            try {
+                storage.save(reading)
+                if (!readingsLoadingFailed) readingsError = false
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                Log.e("SavedReadingsViewModel", "Could not save reading", error)
+                readingsError = true
+            }
+        }
+    }
+
+    fun deleteReading(reading: TemperatureReading) {
+        viewModelScope.launch {
+            try {
+                storage.delete(reading.id)
+                if (!readingsLoadingFailed) readingsError = false
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                Log.e("SavedReadingsViewModel", "Could not delete reading", error)
+                readingsError = true
+            }
+        }
+    }
+
+    fun updateDarkTheme(enabled: Boolean) {
+        viewModelScope.launch {
+            try {
+                themePreferences.setDarkTheme(enabled)
+                if (!themeLoadingFailed) themeError = false
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                Log.e("SavedReadingsViewModel", "Could not save theme", error)
+                themeError = true
+            }
+        }
+    }
+
+    fun dismissReadingsError() { readingsError = false }
+    fun dismissThemeError() { themeError = false }
+}

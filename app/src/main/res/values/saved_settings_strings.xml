@@ -1,0 +1,13 @@
+<resources>
+    <string name="saved_readings_title">Saved readings</string>
+    <string name="saved_readings_empty">No saved readings yet. Save a reading from the home screen.</string>
+    <string name="saved_reading_delete">Delete</string>
+    <string name="saved_reading_delete_description">Delete reading from %1$s</string>
+    <string name="saved_reading_temperature">%1$.1f °C</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_dark_theme">Dark theme</string>
+    <string name="readings_storage_error">Could not access saved readings. Please try again.</string>
+    <string name="theme_storage_error">Could not access theme settings. Please try again.</string>
+    <string name="storage_error_retry">Retry</string>
+    <string name="storage_error_dismiss">Dismiss</string>
+</resources>
