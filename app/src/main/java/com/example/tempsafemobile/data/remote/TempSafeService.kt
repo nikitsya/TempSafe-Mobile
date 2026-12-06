@@ -11,7 +11,7 @@ interface TempSafeService {
     suspend fun signIn(@Body credentials: SignInRequest)
 
     @GET("api/me")
-    suspend fun account(): AccountResponse
+    suspend fun account(): AccountResponse?
 
     @GET("api/boxes/{boxId}/readings/latest")
     suspend fun latestReading(@Path("boxId") boxId: String): ReadingResponse
@@ -23,7 +23,8 @@ interface TempSafeService {
 class SignInRequest(val username: String, val password: String)
 
 data class AccountResponse(
-    @SerializedName("box_ids") val boxIds: List<String>? = null
+    val username: String? = null,
+    @SerializedName("box_ids") val boxIds: List<String?>? = null
 )
 
 // Nullable fields let us validate incomplete responses before displaying them.

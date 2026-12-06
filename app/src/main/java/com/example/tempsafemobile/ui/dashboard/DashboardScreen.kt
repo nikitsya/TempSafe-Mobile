@@ -52,6 +52,7 @@ fun DashboardScreen(
     onOpenSavedReadings: () -> Unit,
     onOpenSettings: () -> Unit,
     onOpenAbout: () -> Unit,
+    onOpenAccount: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var showDetails by rememberSaveable { mutableStateOf(false) }
@@ -119,6 +120,12 @@ fun DashboardScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(text = stringResource(R.string.saved_readings_title))
+            }
+            TextButton(
+                onClick = onOpenAccount,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(text = stringResource(R.string.account_title))
             }
             TextButton(
                 onClick = onOpenSettings,
@@ -197,7 +204,8 @@ private fun DashboardScreenPreview() {
                 onSaveReading = {},
                 onOpenSavedReadings = {},
                 onOpenSettings = {},
-                onOpenAbout = {}
+                onOpenAbout = {},
+                onOpenAccount = {}
             )
         }
     }

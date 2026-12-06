@@ -18,6 +18,8 @@ import androidx.navigation.compose.rememberNavController
 import com.example.tempsafemobile.ui.SavedReadingsDestination
 import com.example.tempsafemobile.ui.SettingsDestination
 import com.example.tempsafemobile.ui.about.AboutScreen
+import com.example.tempsafemobile.ui.account.SignInScreen
+import com.example.tempsafemobile.ui.account.SignInViewModel
 import com.example.tempsafemobile.ui.dashboard.DashboardScreen
 import com.example.tempsafemobile.ui.dashboard.DashboardViewModel
 import com.example.tempsafemobile.ui.saved.SavedReadingsViewModel
@@ -31,6 +33,7 @@ class MainActivity : ComponentActivity() {
             val navController = rememberNavController()
             val dashboardViewModel: DashboardViewModel = viewModel()
             val savedViewModel: SavedReadingsViewModel = viewModel()
+            val signInViewModel: SignInViewModel = viewModel()
             val darkTheme = savedViewModel.darkTheme
 
             SideEffect {
@@ -69,6 +72,9 @@ class MainActivity : ComponentActivity() {
                                 },
                                 onOpenAbout = {
                                     navController.navigate("about")
+                                },
+                                onOpenAccount = {
+                                    navController.navigate("account")
                                 }
                             )
                         }
@@ -83,6 +89,15 @@ class MainActivity : ComponentActivity() {
 
                         composable("about") {
                             AboutScreen(onBack = { navController.popBackStack() })
+                        }
+
+                        composable("account") {
+                            SignInScreen(
+                                state = signInViewModel.state,
+                                onSignIn = signInViewModel::signIn,
+                                onSignOut = signInViewModel::signOut,
+                                onBack = { navController.popBackStack() }
+                            )
                         }
                     }
                 }
