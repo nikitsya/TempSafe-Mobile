@@ -17,6 +17,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.tempsafemobile.ui.SavedReadingsDestination
 import com.example.tempsafemobile.ui.SettingsDestination
+import com.example.tempsafemobile.ui.about.AboutScreen
 import com.example.tempsafemobile.ui.dashboard.DashboardScreen
 import com.example.tempsafemobile.ui.dashboard.DashboardViewModel
 import com.example.tempsafemobile.ui.saved.SavedReadingsViewModel
@@ -65,6 +66,9 @@ class MainActivity : ComponentActivity() {
                                 },
                                 onOpenSettings = {
                                     navController.navigate("settings")
+                                },
+                                onOpenAbout = {
+                                    navController.navigate("about")
                                 }
                             )
                         }
@@ -75,6 +79,10 @@ class MainActivity : ComponentActivity() {
 
                         composable("settings") {
                             SettingsDestination(viewModel = savedViewModel, onBack = { navController.popBackStack() })
+                        }
+
+                        composable("about") {
+                            AboutScreen(onBack = { navController.popBackStack() })
                         }
                     }
                 }

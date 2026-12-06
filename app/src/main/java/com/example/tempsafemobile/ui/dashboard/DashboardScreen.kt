@@ -51,6 +51,7 @@ fun DashboardScreen(
     onSaveReading: (TemperatureReading) -> Unit,
     onOpenSavedReadings: () -> Unit,
     onOpenSettings: () -> Unit,
+    onOpenAbout: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var showDetails by rememberSaveable { mutableStateOf(false) }
@@ -126,6 +127,12 @@ fun DashboardScreen(
                 Text(text = stringResource(R.string.settings_title))
             }
             TextButton(
+                onClick = onOpenAbout,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(text = stringResource(R.string.about_title))
+            }
+            TextButton(
                 onClick = { showDetails = !showDetails },
                 modifier = Modifier.align(Alignment.CenterHorizontally)
             ) {
@@ -189,7 +196,8 @@ private fun DashboardScreenPreview() {
                 onNextSample = {},
                 onSaveReading = {},
                 onOpenSavedReadings = {},
-                onOpenSettings = {}
+                onOpenSettings = {},
+                onOpenAbout = {}
             )
         }
     }
