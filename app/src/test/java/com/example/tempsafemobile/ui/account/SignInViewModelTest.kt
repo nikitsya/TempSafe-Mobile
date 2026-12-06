@@ -141,6 +141,16 @@ class SignInViewModelTest {
     }
 
     @Test
+    fun expiredSessionClearsTheAccountAndRequestsSignInAgain() = runTest {
+        viewModel.signIn("student", "password")
+        advanceUntilIdle()
+        viewModel.sessionExpired()
+        assertNull(viewModel.state.account)
+        assertEquals(SignInError.SESSION, viewModel.state.error)
+        assertEquals(1, clearedSessions)
+    }
+
+    @Test
     fun signOutRevokesTheSessionAndClearsLocalState() = runTest {
         viewModel.signIn("student", "password")
         advanceUntilIdle()

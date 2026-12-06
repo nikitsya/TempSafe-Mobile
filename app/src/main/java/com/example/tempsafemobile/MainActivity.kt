@@ -9,8 +9,11 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -59,10 +62,25 @@ class MainActivity : ComponentActivity() {
                         startDestination = "dashboard",
                         modifier = Modifier.padding(innerPadding)
                     ) {
-                        composable("dashboard") {
+                        composable("dashboard") { entry ->
+                            val account = signInViewModel.state.account
+                            val boxId = account?.boxIds?.firstOrNull()
+                            val accountBusy = signInViewModel.state.busy
+                            LaunchedEffect(account, accountBusy, entry) {
+                                if (boxId == null || accountBusy) {
+                                    dashboardViewModel.clearReading()
+                                } else {
+                                    entry.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                                        dashboardViewModel.observeLatestReading(
+                                            boxId, signInViewModel::sessionExpired
+                                        )
+                                    }
+                                }
+                            }
                             DashboardScreen(
-                                reading = dashboardViewModel.reading,
-                                onNextSample = dashboardViewModel::showNextSample,
+                                state = dashboardViewModel.state,
+                                signedIn = account != null,
+                                boxId = boxId,
                                 onSaveReading = savedViewModel::saveReading,
                                 onOpenSavedReadings = {
                                     navController.navigate("saved")
@@ -95,7 +113,10 @@ class MainActivity : ComponentActivity() {
                             SignInScreen(
                                 state = signInViewModel.state,
                                 onSignIn = signInViewModel::signIn,
-                                onSignOut = signInViewModel::signOut,
+                                onSignOut = {
+                                    dashboardViewModel.clearReading()
+                                    signInViewModel.signOut()
+                                },
                                 onBack = { navController.popBackStack() }
                             )
                         }

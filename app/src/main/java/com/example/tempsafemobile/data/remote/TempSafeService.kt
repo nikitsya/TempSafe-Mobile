@@ -14,7 +14,7 @@ interface TempSafeService {
     suspend fun account(): AccountResponse?
 
     @GET("api/boxes/{boxId}/readings/latest")
-    suspend fun latestReading(@Path("boxId") boxId: String): ReadingResponse
+    suspend fun latestReading(@Path("boxId") boxId: String): ReadingResponse?
 
     @POST("api/logout")
     suspend fun signOut()

@@ -1,6 +1,5 @@
 package com.example.tempsafemobile.ui.dashboard
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
@@ -17,16 +16,13 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
@@ -37,7 +33,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.tempsafemobile.R
-import com.example.tempsafemobile.data.demo.DemoTemperatureReadings
+import com.example.tempsafemobile.data.remote.LatestReading
+import com.example.tempsafemobile.data.remote.ReadingFreshness
 import com.example.tempsafemobile.model.TemperatureReading
 import com.example.tempsafemobile.ui.theme.TempSafeTheme
 import java.text.DateFormat
@@ -46,8 +43,9 @@ import java.util.Locale
 
 @Composable
 fun DashboardScreen(
-    reading: TemperatureReading,
-    onNextSample: () -> Unit,
+    state: DashboardState,
+    signedIn: Boolean,
+    boxId: String?,
     onSaveReading: (TemperatureReading) -> Unit,
     onOpenSavedReadings: () -> Unit,
     onOpenSettings: () -> Unit,
@@ -55,8 +53,6 @@ fun DashboardScreen(
     onOpenAccount: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var showDetails by rememberSaveable { mutableStateOf(false) }
-
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         Column(
             modifier = Modifier
@@ -75,122 +71,142 @@ fun DashboardScreen(
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            Spacer(modifier = Modifier.height(40.dp))
+            Spacer(modifier = Modifier.height(32.dp))
 
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                Text(
-                    text = stringResource(R.string.sample_data_label),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.primary
-                )
-                Image(
-                    painter = painterResource(R.drawable.ic_demo_container),
-                    contentDescription = stringResource(R.string.container_illustration),
-                    modifier = Modifier.size(112.dp),
-                    colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.primary)
-                )
-                Crossfade(
-                    targetState = reading,
-                    animationSpec = tween(200),
-                    label = "Temperature sample"
-                ) { sample ->
-                    ReadingSummary(reading = sample)
+            when {
+                !signedIn -> {
+                    Text(stringResource(R.string.dashboard_sign_in))
+                    Spacer(Modifier.height(16.dp))
+                    Button(onClick = onOpenAccount, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.account_sign_in))
+                    }
+                }
+                boxId == null -> Text(stringResource(R.string.account_no_containers))
+                else -> {
+                    val reading = state.reading?.takeIf { it.boxId == boxId }
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Text(
+                            stringResource(R.string.latest_reading_label),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        Image(
+                            painter = painterResource(R.drawable.ic_demo_container),
+                            contentDescription = stringResource(R.string.container_illustration),
+                            modifier = Modifier.size(112.dp),
+                            colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.primary)
+                        )
+                        Text(
+                            stringResource(R.string.container_label, boxId),
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                        if (reading != null) {
+                            Crossfade(
+                                targetState = reading,
+                                animationSpec = tween(200),
+                                label = "Latest temperature"
+                            ) { latest -> ReadingSummary(latest) }
+                        } else if (state.loading || state.problem == null) {
+                            CircularProgressIndicator(modifier = Modifier.size(32.dp))
+                            Text(stringResource(R.string.reading_loading))
+                        }
+                        state.problem?.let { problem ->
+                            Text(
+                                stringResource(problem.messageResource()),
+                                textAlign = TextAlign.Center,
+                                color = MaterialTheme.colorScheme.error
+                            )
+                            if (reading != null) {
+                                Text(
+                                    stringResource(R.string.reading_showing_previous),
+                                    textAlign = TextAlign.Center,
+                                    style = MaterialTheme.typography.bodyMedium
+                                )
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(24.dp))
+                    val savedReading = reading?.toSavedReading()
+                    Button(
+                        onClick = { savedReading?.let(onSaveReading) },
+                        enabled = savedReading != null,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(stringResource(R.string.save_current_reading))
+                    }
                 }
             }
 
-            Spacer(modifier = Modifier.height(32.dp))
-            Button(
-                onClick = onNextSample,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(text = stringResource(R.string.next_sample))
+            Spacer(modifier = Modifier.height(16.dp))
+            TextButton(onClick = onOpenSavedReadings, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.saved_readings_title))
             }
-            TextButton(
-                onClick = { onSaveReading(reading) },
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(text = stringResource(R.string.save_current_reading))
+            if (signedIn) {
+                TextButton(onClick = onOpenAccount, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.account_title))
+                }
             }
-            TextButton(
-                onClick = onOpenSavedReadings,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(text = stringResource(R.string.saved_readings_title))
+            TextButton(onClick = onOpenSettings, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.settings_title))
             }
-            TextButton(
-                onClick = onOpenAccount,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(text = stringResource(R.string.account_title))
-            }
-            TextButton(
-                onClick = onOpenSettings,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(text = stringResource(R.string.settings_title))
-            }
-            TextButton(
-                onClick = onOpenAbout,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(text = stringResource(R.string.about_title))
-            }
-            TextButton(
-                onClick = { showDetails = !showDetails },
-                modifier = Modifier.align(Alignment.CenterHorizontally)
-            ) {
-                Text(
-                    text = stringResource(
-                        if (showDetails) R.string.hide_reading_details
-                        else R.string.show_reading_details
-                    )
-                )
-            }
-            AnimatedVisibility(visible = showDetails) {
-                Text(
-                    text = stringResource(R.string.sample_data_explanation),
-                    modifier = Modifier.padding(top = 8.dp),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+            TextButton(onClick = onOpenAbout, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.about_title))
             }
         }
     }
 }
 
 @Composable
-private fun ReadingSummary(reading: TemperatureReading) {
-    val recordedAt = remember(reading.timestamp) {
-        DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, Locale.UK)
-            .format(Date(reading.timestamp))
+private fun ReadingSummary(reading: LatestReading) {
+    val recordedAt = remember(reading.recordedAt) {
+        reading.recordedAt?.let { time ->
+            DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.MEDIUM, Locale.UK)
+                .format(Date(time))
+        }
     }
-
     Column(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
+        if (reading.temperatureC != null) {
+            Text(
+                stringResource(R.string.temperature_value, reading.temperatureC),
+                style = MaterialTheme.typography.displayLarge,
+                fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center
+            )
+        } else {
+            Text(
+                stringResource(R.string.reading_sensor_error),
+                color = MaterialTheme.colorScheme.error,
+                textAlign = TextAlign.Center
+            )
+        }
         Text(
-            text = stringResource(R.string.container_label, reading.boxId),
-            style = MaterialTheme.typography.titleMedium
-        )
-        Text(
-            text = stringResource(R.string.temperature_value, reading.temperatureC),
-            style = MaterialTheme.typography.displayLarge,
-            fontWeight = FontWeight.SemiBold,
-            textAlign = TextAlign.Center
-        )
-        Text(
-            text = stringResource(R.string.recorded_at, recordedAt),
+            if (recordedAt != null) stringResource(R.string.recorded_at, recordedAt)
+            else stringResource(R.string.reading_time_unknown),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center
         )
+        if (reading.freshness == ReadingFreshness.STALE) {
+            Text(stringResource(R.string.reading_stale), textAlign = TextAlign.Center)
+        } else if (reading.freshness == ReadingFreshness.UNKNOWN && recordedAt != null) {
+            Text(stringResource(R.string.reading_freshness_unknown), textAlign = TextAlign.Center)
+        }
     }
+}
+
+private fun ReadingProblem.messageResource(): Int = when (this) {
+    ReadingProblem.CONNECTION -> R.string.reading_connection_error
+    ReadingProblem.SERVER -> R.string.reading_server_error
+    ReadingProblem.INVALID_RESPONSE -> R.string.reading_response_error
+    ReadingProblem.NO_READINGS -> R.string.reading_none
 }
 
 @Preview(showBackground = true)
@@ -199,8 +215,11 @@ private fun DashboardScreenPreview() {
     TempSafeTheme {
         Surface {
             DashboardScreen(
-                reading = DemoTemperatureReadings.readings.first(),
-                onNextSample = {},
+                state = DashboardState(
+                    reading = LatestReading("preview", "TS-01", 22.4, 1796551200000L, ReadingFreshness.STALE)
+                ),
+                signedIn = true,
+                boxId = "TS-01",
                 onSaveReading = {},
                 onOpenSavedReadings = {},
                 onOpenSettings = {},

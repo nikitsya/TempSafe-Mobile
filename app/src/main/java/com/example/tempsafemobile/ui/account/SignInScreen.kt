@@ -20,6 +20,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -50,6 +51,11 @@ fun SignInScreen(
     onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val returnAfterSignIn = rememberSaveable { state.account == null }
+    LaunchedEffect(state.account) {
+        if (returnAfterSignIn && state.account != null) onBack()
+    }
+
     Box(modifier = modifier.fillMaxSize().imePadding(), contentAlignment = Alignment.TopCenter) {
         Column(
             modifier = Modifier.widthIn(max = 560.dp).fillMaxWidth()

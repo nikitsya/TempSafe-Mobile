@@ -1,13 +1,20 @@
 <resources>
     <string name="app_name">TempSafe-Mobile</string>
     <string name="dashboard_subtitle">Temperature overview</string>
-    <string name="sample_data_label">Sample data</string>
+    <string name="latest_reading_label">Latest reading</string>
     <string name="container_label">Container %1$s</string>
-    <string name="container_illustration">Illustration of the demo temperature container</string>
+    <string name="container_illustration">Illustration of a temperature container</string>
     <string name="temperature_value">%1$.1f °C</string>
     <string name="recorded_at">Recorded %1$s</string>
-    <string name="next_sample">Next sample</string>
-    <string name="show_reading_details">About these readings</string>
-    <string name="hide_reading_details">Hide details</string>
-    <string name="sample_data_explanation">These are example readings from one demo container. Next sample cycles through three examples. The recorded time belongs to the sample.</string>
+    <string name="dashboard_sign_in">Sign in to see the latest temperature from your TempSafe container.</string>
+    <string name="reading_loading">Loading the latest reading…</string>
+    <string name="reading_none">No reading is available for this container. Checking again automatically.</string>
+    <string name="reading_connection_error">Could not connect to TempSafe. Retrying automatically.</string>
+    <string name="reading_server_error">TempSafe could not provide an update. Retrying automatically.</string>
+    <string name="reading_response_error">Could not read the server response. Retrying automatically.</string>
+    <string name="reading_showing_previous">Showing the last reading received, with its original measurement time.</string>
+    <string name="reading_sensor_error">Temperature unavailable: the sensor reported an error.</string>
+    <string name="reading_time_unknown">Measurement time unavailable</string>
+    <string name="reading_stale">No recent measurement. This is the last recorded reading.</string>
+    <string name="reading_freshness_unknown">The measurement time could not be confirmed.</string>
 </resources>

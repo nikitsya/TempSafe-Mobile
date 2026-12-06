@@ -63,6 +63,11 @@ class SignInViewModel(
         }
     }
 
+    fun sessionExpired() {
+        clearSession()
+        state = SignInState(error = SignInError.SESSION)
+    }
+
     fun signOut() {
         if (state.busy || state.account == null) return
         state = state.copy(busy = true, error = null)
