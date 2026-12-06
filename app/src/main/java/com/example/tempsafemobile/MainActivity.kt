@@ -91,19 +91,34 @@ class MainActivity : ComponentActivity() {
                                     }
                                 }
                             }
+                            val latest = dashboardViewModel.state.reading
+                            val saved = savedViewModel.readings.firstOrNull { it.id == latest?.id && it.boxId == boxId }
+                            LaunchedEffect(latest, saved) {
+                                if (saved != null && saved.temperatureState == null &&
+                                    latest?.temperatureState in setOf("Normal", "Warning", "Alert")) {
+                                    latest?.toSavedReading()?.let { savedViewModel.fillMissingStatus(it) }
+                                }
+                            }
                             val scope = rememberCoroutineScope()
                             DashboardScreen(
                                 state = dashboardViewModel.state,
+                                isReadingSaved = saved != null,
                                 boxId = boxId,
-                                onSaveReading = { reading ->
-                                    savedViewModel.saveReading(reading) { saved ->
+                                onBookmarkChange = { reading, save ->
+                                    savedViewModel.setReadingSaved(reading, save) { succeeded ->
                                         scope.launch {
                                             messages.currentSnackbarData?.dismiss()
-                                            val message = if (saved) R.string.reading_saved else R.string.reading_save_failed
+                                            val message = when {
+                                                save && succeeded -> R.string.reading_saved
+                                                save -> R.string.reading_save_failed
+                                                succeeded -> R.string.reading_removed
+                                                else -> R.string.reading_remove_failed
+                                            }
                                             messages.showSnackbar(getString(message))
                                         }
                                     }
                                 },
+                                onOpenAlerts = { navController.navigate("alerts") },
                                 onOpenSavedReadings = {
                                     navController.navigate("saved")
                                 },
@@ -117,6 +132,14 @@ class MainActivity : ComponentActivity() {
                                     navController.navigate("account")
                                 }
                             )
+                        }
+
+                        composable("alerts") {
+                            account.boxIds.firstOrNull()?.let { boxId ->
+                                com.example.tempsafemobile.ui.alerts.AlertsScreen(
+                                    boxId, signInViewModel::sessionExpired
+                                ) { navController.popBackStack() }
+                            }
                         }
 
                         composable("saved") {

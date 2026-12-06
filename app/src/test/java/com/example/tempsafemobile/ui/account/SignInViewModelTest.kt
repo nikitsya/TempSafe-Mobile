@@ -177,6 +177,8 @@ class SignInViewModelTest {
     private fun httpError(code: Int) = HttpException(Response.error<Unit>(code, "{}".toResponseBody()))
 
     private class FakeService : TempSafeService {
+        override suspend fun history(boxId: String, start: String, end: String, before: Long?, limit: Int): List<ReadingResponse> = error("Unused in this test")
+
         val calls = mutableListOf<String>()
         var credentials: SignInRequest? = null
         var response: AccountResponse? = AccountResponse("student", listOf("TS-01"))

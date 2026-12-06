@@ -12,12 +12,18 @@
     <string name="reading_connection_error">Could not connect to TempSafe. Retrying automatically.</string>
     <string name="reading_server_error">TempSafe could not provide an update. Retrying automatically.</string>
     <string name="reading_response_error">Could not read the server response. Retrying automatically.</string>
-    <string name="reading_showing_previous">Showing the last reading received, with its original measurement time.</string>
+    <string name="reading_showing_previous">Showing the last received reading.</string>
     <string name="reading_sensor_error">Temperature unavailable: the sensor reported an error.</string>
     <string name="reading_time_unknown">Measurement time unavailable</string>
-    <string name="reading_stale">No recent measurement. This is the last recorded reading.</string>
+    <string name="reading_stale">No recent measurement.</string>
     <string name="reading_freshness_unknown">The measurement time could not be confirmed.</string>
     <string name="range_normal">Normal range</string>
     <string name="range_warning">Temperature warning</string>
     <string name="range_alert">Temperature alert</string>
+    <string name="alerts_today">Alerts today</string>
+    <string name="refresh_alerts">Refresh alerts</string>
+    <string name="alerts_checked">Checked %1$s</string>
+    <string name="alerts_no_measurements">No usable readings today</string>
+    <string name="alerts_none">No alerts recorded today</string>
+    <string name="alerts_load_error">Could not load today’s readings</string>
 </resources>

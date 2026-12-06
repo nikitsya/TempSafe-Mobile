@@ -16,6 +16,15 @@ interface TempSafeService {
     @GET("api/boxes/{boxId}/readings/latest")
     suspend fun latestReading(@Path("boxId") boxId: String): ReadingResponse?
 
+    @GET("api/boxes/{boxId}/readings")
+    suspend fun history(
+        @Path("boxId") boxId: String,
+        @retrofit2.http.Query("start_date") start: String,
+        @retrofit2.http.Query("end_date") end: String,
+        @retrofit2.http.Query("before_sequence") before: Long?,
+        @retrofit2.http.Query("limit") limit: Int = 100
+    ): List<ReadingResponse>
+
     @POST("api/logout")
     suspend fun signOut()
 }
@@ -36,5 +45,6 @@ data class ReadingResponse(
     @SerializedName("clock_reliable") val clockReliable: Boolean? = null,
     val quality: String? = null,
     val freshness: String? = null,
-    @SerializedName("temperature_state") val temperatureState: String? = null
+    @SerializedName("temperature_state") val temperatureState: String? = null,
+    @SerializedName("sequence_no") val sequence: Long? = null
 )

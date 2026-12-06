@@ -1,6 +1,12 @@
 package com.example.tempsafemobile.ui.dashboard
 
 import android.graphics.Bitmap
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import com.example.tempsafemobile.ui.saved.SavedReadingsScreen
+import com.example.tempsafemobile.ui.alerts.AlertHistory
+import com.example.tempsafemobile.ui.alerts.AlertsContent
+import java.time.Instant
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
@@ -9,6 +15,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -31,7 +38,7 @@ class DashboardScreenTest {
     val compose = createComposeRule()
 
     private val reading = LatestReading(
-        "sample-1", "TS-01", 22.4, 1796551200000L, ReadingFreshness.STALE
+        "sample-1", "TS-01", 22.4, 1796551200000L, ReadingFreshness.STALE, "Normal"
     )
 
     @Test
@@ -40,11 +47,11 @@ class DashboardScreenTest {
         show(DashboardState(reading = reading), onSave = { saved = it })
         compose.onNodeWithText("22.4 °C").assertIsDisplayed()
         compose.onNodeWithText(recordedAt()).assertIsDisplayed()
-        compose.onNodeWithText("No recent measurement. This is the last recorded reading.")
+        compose.onNodeWithText("No recent measurement.")
             .assertIsDisplayed()
         compose.onNodeWithText("Next sample").assertDoesNotExist()
         screenshot("dashboard-latest.png")
-        compose.onNodeWithText("Save reading").performScrollTo().performClick()
+        compose.onNodeWithContentDescription("Save reading").performScrollTo().performClick()
         assertEquals(reading.toSavedReading(), saved)
     }
 
@@ -55,7 +62,7 @@ class DashboardScreenTest {
         compose.onNodeWithText(recordedAt()).assertIsDisplayed()
         compose.onNodeWithText("Could not connect to TempSafe. Retrying automatically.")
             .assertIsDisplayed()
-        compose.onNodeWithText("Showing the last reading received, with its original measurement time.")
+        compose.onNodeWithText("Showing the last received reading.")
             .assertIsDisplayed()
         screenshot("dashboard-offline.png")
     }
@@ -66,7 +73,7 @@ class DashboardScreenTest {
         compose.onNodeWithText("Temperature unavailable: the sensor reported an error.")
             .assertIsDisplayed()
         compose.onNodeWithText("0.0 °C").assertDoesNotExist()
-        compose.onNodeWithText("Save reading").performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithContentDescription("Save reading").performScrollTo().assertIsNotEnabled()
         screenshot("dashboard-sensor-error.png")
     }
 
@@ -75,7 +82,59 @@ class DashboardScreenTest {
         show(DashboardState(reading = reading.copy(recordedAt = null, freshness = ReadingFreshness.UNKNOWN)))
         compose.onNodeWithText("22.4 °C").assertIsDisplayed()
         compose.onNodeWithText("Measurement time unavailable").assertIsDisplayed()
-        compose.onNodeWithText("Save reading").performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithContentDescription("Save reading").performScrollTo().assertIsNotEnabled()
+    }
+
+    @Test
+    fun bookmarkAndDeleteReflectTheSavedList() {
+        val saved = mutableStateListOf<TemperatureReading>()
+        val viewingList = mutableStateOf(false)
+        compose.setContent {
+            TempSafeTheme(darkTheme = true) {
+                Surface(Modifier.fillMaxSize()) {
+                    if (viewingList.value) {
+                        SavedReadingsScreen(saved, { saved.remove(it) }, { viewingList.value = false })
+                    } else {
+                        DashboardScreen(DashboardState(reading), reading.boxId,
+                            onBookmarkChange = { item, checked -> if (checked) saved.add(item) else saved.remove(item) }, onOpenAlerts = {},
+                            onOpenSavedReadings = { viewingList.value = true },
+                            onOpenAbout = {}, onOpenSettings = {}, onOpenAccount = {},
+                            isReadingSaved = saved.any { it.id == reading.id })
+                    }
+                }
+            }
+        }
+        compose.onNodeWithContentDescription("Save reading").performClick()
+        compose.onNodeWithContentDescription("Remove saved reading").performClick()
+        compose.runOnIdle { assertEquals(0, saved.size) }
+        compose.onNodeWithContentDescription("Save reading").performClick()
+        compose.onNodeWithContentDescription("Remove saved reading").assertIsDisplayed()
+        compose.onNodeWithText("Saved readings").performClick()
+        compose.onNodeWithText("22.4 °C").assertIsDisplayed()
+        compose.onNodeWithText("Container TS-01").assertDoesNotExist()
+        compose.onNodeWithText("Status unavailable").assertDoesNotExist()
+        screenshot("saved-temperature-tile.png")
+        compose.onNodeWithContentDescription("Delete reading from", substring = true).performClick()
+        compose.onNodeWithContentDescription("Back to dashboard").performClick()
+        compose.onNodeWithContentDescription("Save reading").assertIsDisplayed()
+    }
+
+    @Test
+    fun alertsDistinguishMissingMeasurementsFromADayWithoutAlerts() {
+        val history = mutableStateOf(AlertHistory(emptyList(), false, Instant.parse("2026-12-06T11:45:00Z")))
+        compose.setContent {
+            TempSafeTheme(darkTheme = true) {
+                Surface(Modifier.fillMaxSize()) {
+                    AlertsContent("TS-01", history.value, false, {}, {
+                        history.value = history.value.copy(hasMeasurements = true)
+                    })
+                }
+            }
+        }
+        compose.onNodeWithText("No usable readings today").assertIsDisplayed()
+        screenshot("alerts-empty-state.png")
+        compose.onNodeWithContentDescription("Refresh alerts").performClick()
+        compose.onNodeWithText("No alerts recorded today").assertIsDisplayed()
     }
 
     private fun show(
@@ -86,8 +145,8 @@ class DashboardScreenTest {
             TempSafeTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     DashboardScreen(
-                        state, "TS-01", onSave,
-                        onOpenSavedReadings = {}, onOpenSettings = {},
+                        state, "TS-01", { item, _ -> onSave(item) },
+                        onOpenAlerts = {}, onOpenSavedReadings = {}, onOpenSettings = {},
                         onOpenAbout = {}, onOpenAccount = {}
                     )
                 }
