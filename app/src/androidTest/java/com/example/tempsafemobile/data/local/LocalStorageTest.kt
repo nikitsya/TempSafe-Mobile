@@ -40,7 +40,7 @@ class LocalStorageTest {
     @Test
     fun roomKeepsReadingAfterDatabaseIsReopened() = runBlocking {
         val name = "test_readings_${UUID.randomUUID()}.db"
-        val reading = TemperatureReading("persistent-test", "box", 1234L, 4.5, null)
+        val reading = TemperatureReading("persistent-test", "box", 1234L, 4.5, temperatureState = "Warning")
         try {
             val first = Room.databaseBuilder(context, ReadingDatabase::class.java, name).build()
             try {
@@ -59,6 +59,29 @@ class LocalStorageTest {
         } finally {
             context.deleteDatabase(name)
         }
+    }
+
+    @Test
+    fun upgradingKeepsOldReadingsWithoutInventingAStatus() = runBlocking {
+        val name = "test_upgrade_${UUID.randomUUID()}.db"
+        try {
+            context.openOrCreateDatabase(name, 0, null).use { legacy ->
+                legacy.execSQL("CREATE TABLE readings (id TEXT NOT NULL PRIMARY KEY, boxId TEXT NOT NULL, timestamp INTEGER NOT NULL, temperatureC REAL NOT NULL, imageUrl TEXT)")
+                legacy.execSQL("INSERT INTO readings VALUES ('old', 'TS-01', 1234, 4.5, NULL)")
+                legacy.version = 1
+            }
+            val database = Room.databaseBuilder(context, ReadingDatabase::class.java, name)
+                .addMigrations(ReadingDatabase.MIGRATION_1_2).build()
+            try {
+                val old = database.readingDao().observeReadings().first().single()
+                assertEquals(TemperatureReading("old", "TS-01", 1234L, 4.5), old.toReading())
+            } finally {
+                database.close()
+            }
+        } finally {
+            context.deleteDatabase(name)
+        }
+        Unit
     }
 
     @Test

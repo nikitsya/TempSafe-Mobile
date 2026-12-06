@@ -75,35 +75,35 @@ class SavedReadingsViewModel(application: Application) : AndroidViewModel(applic
         }
     }
 
-    fun saveReading(reading: TemperatureReading, onResult: (Boolean) -> Unit) {
+    fun setReadingSaved(reading: TemperatureReading, save: Boolean, onResult: (Boolean) -> Unit = {}) {
         viewModelScope.launch {
-            val saved = try {
-                storage.save(reading)
+            val succeeded = try {
+                if (save) storage.save(reading) else storage.delete(reading.id)
                 if (!readingsLoadingFailed) readingsError = false
                 true
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
-                Log.e("SavedReadingsViewModel", "Could not save reading", error)
+                Log.e("SavedReadingsViewModel", "Could not update saved reading", error)
                 readingsError = true
                 false
             }
-            onResult(saved)
+            onResult(succeeded)
+        }
+    }
+
+    suspend fun fillMissingStatus(reading: TemperatureReading) {
+        try {
+            storage.fillMissingStatus(reading)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            Log.e("SavedReadingsViewModel", "Could not update saved status", error)
         }
     }
 
     fun deleteReading(reading: TemperatureReading) {
-        viewModelScope.launch {
-            try {
-                storage.delete(reading.id)
-                if (!readingsLoadingFailed) readingsError = false
-            } catch (error: CancellationException) {
-                throw error
-            } catch (error: Exception) {
-                Log.e("SavedReadingsViewModel", "Could not delete reading", error)
-                readingsError = true
-            }
-        }
+        setReadingSaved(reading, save = false)
     }
 
     fun updateDarkTheme(enabled: Boolean) {

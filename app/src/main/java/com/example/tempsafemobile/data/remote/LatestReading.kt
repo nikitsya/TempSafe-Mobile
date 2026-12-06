@@ -17,7 +17,7 @@ data class LatestReading(
     fun toSavedReading(): TemperatureReading? {
         val time = recordedAt ?: return null
         val temperature = temperatureC ?: return null
-        return TemperatureReading(id, boxId, time, temperature)
+        return TemperatureReading(id, boxId, time, temperature, temperatureState = temperatureState)
     }
 }
 

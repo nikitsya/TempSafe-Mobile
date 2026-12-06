@@ -3,7 +3,7 @@
     <string name="back_to_dashboard">Back to dashboard</string>
     <string name="saved_readings_title">Saved readings</string>
     <string name="saved_readings_empty">No saved readings yet. Save a reading from the home screen.</string>
-    <string name="saved_reading_delete">Delete</string>
+    <string name="range_unknown">Status unavailable</string>
     <string name="saved_reading_delete_description">Delete reading from %1$s</string>
     <string name="saved_reading_temperature">%1$.1f °C</string>
     <string name="settings_title">Settings</string>
@@ -14,4 +14,7 @@
     <string name="storage_error_dismiss">Dismiss</string>
     <string name="reading_saved">Reading saved</string>
     <string name="reading_save_failed">Could not save reading. Please try again.</string>
+    <string name="remove_saved_reading">Remove saved reading</string>
+    <string name="reading_removed">Reading removed</string>
+    <string name="reading_remove_failed">Could not remove reading. Please try again.</string>
 </resources>

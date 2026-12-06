@@ -37,6 +37,12 @@ class ReadingRepository(context: Context) {
         dao.save(ReadingEntity.fromReading(reading))
     }
 
+    suspend fun fillMissingStatus(reading: TemperatureReading) {
+        val status = reading.temperatureState ?: return
+        prepare()
+        dao.fillMissingStatus(reading.id, reading.boxId, reading.timestamp, reading.temperatureC, status)
+    }
+
     suspend fun delete(id: String) {
         prepare()
         dao.delete(id)
