@@ -9,8 +9,10 @@ project, built with Kotlin and Jetpack Compose for Mobile Integration CA3.
 - Save readings, view them later and delete them. Room stores the saved readings
   locally.
 - Switch between light and dark themes. DataStore remembers the selected theme.
-- Navigate between the dashboard, saved readings and settings, with a back button
-  on each secondary screen.
+- View project information from GitHub on the About TempSafe screen. Retrofit
+  loads the project name and description, and Coil loads the project logo.
+- Navigate between the dashboard, saved readings, settings and About, with a back
+  button on each secondary screen.
 
 The readings are local sample data. The app does not fetch live readings over the
 internet or connect to a real temperature sensor.

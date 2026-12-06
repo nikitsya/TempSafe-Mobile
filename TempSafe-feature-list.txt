@@ -1,0 +1,33 @@
+TempSafe-Mobile — Feature List
+
+TempSafe-Mobile is an Android demonstration app inspired by the TempSafe
+temperature-monitoring project. Its sample readings represent a single
+container; they are not measurements from a live sensor.
+
+Features and Android topics
+
+1. Dashboard: displays a container identifier, sample temperature in degrees
+   Celsius, reading time, and an illustration. The user can move between sample
+   readings and expand an explanation. Topics: Jetpack Compose, Material Design,
+   state, animation, and logging.
+
+2. Saved readings: the dashboard offers a Save reading action. The Saved
+   readings screen lists saved temperatures and times as cards, lets the user
+   delete entries, and displays a message when the list is empty. Topics:
+   LazyColumn, Card, ViewModel, and Room database.
+
+3. Settings: a switch selects the light or dark app theme. The preference is
+   stored with DataStore. Topics: Compose state, Material Design, and DataStore.
+
+4. About TempSafe: displays the project name and description from GitHub and
+   loads the project logo. The screen offers a retry if information cannot be
+   loaded. Topics: Retrofit and Coil.
+
+5. Navigation and layout: navigation connects the dashboard, saved readings,
+   settings and About. Secondary screens include a button to return to the
+   dashboard. Screen content is constrained for larger displays. Topics:
+   Navigation Compose and adapting layouts to different screen sizes.
+
+The app uses locally defined demonstration data. It does not currently fetch
+readings over the internet or connect to a real temperature sensor.
+
