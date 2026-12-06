@@ -1,0 +1,9 @@
+<resources>
+    <string name="about_title">About TempSafe</string>
+    <string name="about_logo_description">TempSafe project logo</string>
+    <string name="about_loading">Loading project information…</string>
+    <string name="about_no_description">No project description is available.</string>
+    <string name="about_source">Project information from GitHub</string>
+    <string name="about_error">Could not load project information. Check your internet connection and try again.</string>
+    <string name="about_retry">Try again</string>
+</resources>
