@@ -35,5 +35,6 @@ data class ReadingResponse(
     @SerializedName("observed_at") val observedAt: String? = null,
     @SerializedName("clock_reliable") val clockReliable: Boolean? = null,
     val quality: String? = null,
-    val freshness: String? = null
+    val freshness: String? = null,
+    @SerializedName("temperature_state") val temperatureState: String? = null
 )

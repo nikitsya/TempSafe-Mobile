@@ -11,7 +11,8 @@ data class LatestReading(
     val boxId: String,
     val temperatureC: Double?,
     val recordedAt: Long?,
-    val freshness: ReadingFreshness
+    val freshness: ReadingFreshness,
+    val temperatureState: String? = null
 ) {
     fun toSavedReading(): TemperatureReading? {
         val time = recordedAt ?: return null
@@ -55,5 +56,5 @@ fun ReadingResponse?.toLatestReading(expectedBoxId: String): LatestReading {
         "unknown" -> ReadingFreshness.UNKNOWN
         else -> throw InvalidReadingResponse()
     }
-    return LatestReading(id, expectedBoxId, temperature, recordedAt, freshness)
+    return LatestReading(id, expectedBoxId, temperature, recordedAt, freshness, response.temperatureState)
 }
