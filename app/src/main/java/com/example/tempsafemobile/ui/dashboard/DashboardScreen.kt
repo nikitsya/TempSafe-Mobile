@@ -63,13 +63,16 @@ fun DashboardScreen(
                 .widthIn(max = 560.dp)
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 24.dp, vertical = 32.dp)
+                .padding(horizontal = 20.dp, vertical = 16.dp)
         ) {
-            Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.SemiBold)
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.dashboard_subtitle), modifier = Modifier.weight(1f),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    stringResource(R.string.dashboard_brand),
+                    modifier = Modifier.weight(1f),
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.primary
+                )
                 DashboardAction(R.drawable.ic_account, R.string.account_title, onOpenAccount)
                 DashboardAction(R.drawable.ic_settings, R.string.settings_title, onOpenSettings)
                 DashboardAction(R.drawable.ic_info, R.string.about_title, onOpenAbout)
@@ -77,7 +80,7 @@ fun DashboardScreen(
             Spacer(Modifier.height(24.dp))
             Column(
                 modifier = Modifier.fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.surfaceContainerHigh, MaterialTheme.shapes.extraLarge)
+                    .background(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.shapes.extraLarge)
                     .padding(24.dp)
             ) {
                 when {
@@ -89,20 +92,28 @@ fun DashboardScreen(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
-                            Text(
-                                stringResource(R.string.latest_reading_label),
-                                style = MaterialTheme.typography.labelLarge,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                            Image(
-                                painter = painterResource(R.drawable.ic_demo_container),
-                                contentDescription = stringResource(R.string.container_illustration),
-                                modifier = Modifier.size(56.dp),
-                                colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.primary)
-                            )
-                            Text(
-                                stringResource(R.string.container_label, boxId),
-                                style = MaterialTheme.typography.titleMedium
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                Image(
+                                    painterResource(R.drawable.ic_demo_container),
+                                    contentDescription = null,
+                                    modifier = Modifier.size(36.dp),
+                                    colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.primary)
+                                )
+                                Column {
+                                    Text(stringResource(R.string.dashboard_subtitle),
+                                        style = MaterialTheme.typography.titleMedium,
+                                        color = MaterialTheme.colorScheme.onPrimaryContainer)
+                                    Text(stringResource(R.string.container_label, boxId),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                }
+                            }
+                            androidx.compose.material3.HorizontalDivider(
+                                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.18f)
                             )
                             if (reading != null) {
                                 Crossfade(
@@ -179,7 +190,13 @@ private fun ReadingSummary(reading: LatestReading) {
                 "alert" -> R.string.range_alert to MaterialTheme.colorScheme.error
                 else -> null to MaterialTheme.colorScheme.onSurface
             }
-            if (label != null) Text(stringResource(label), color = colour, style = MaterialTheme.typography.labelLarge)
+            if (label != null) {
+                Surface(shape = MaterialTheme.shapes.large, color = colour.copy(alpha = 0.10f)) {
+                    Text(stringResource(label), color = colour,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
+                        style = MaterialTheme.typography.labelLarge)
+                }
+            }
             Text(
                 stringResource(R.string.temperature_value, reading.temperatureC),
                 color = colour,

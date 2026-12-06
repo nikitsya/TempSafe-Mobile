@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">TempSafe-Mobile</string>
     <string name="dashboard_subtitle">Temperature overview</string>
-    <string name="latest_reading_label">Latest reading</string>
+    <string name="dashboard_brand">TempSafe</string>
     <string name="container_label">Container %1$s</string>
     <string name="container_illustration">Illustration of a temperature container</string>
     <string name="temperature_value">%1$.1f °C</string>
