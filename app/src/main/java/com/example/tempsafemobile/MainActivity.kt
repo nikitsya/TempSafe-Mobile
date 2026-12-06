@@ -1,12 +1,15 @@
 package com.example.tempsafemobile
 
+import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
@@ -27,8 +30,25 @@ class MainActivity : ComponentActivity() {
             val navController = rememberNavController()
             val dashboardViewModel: DashboardViewModel = viewModel()
             val savedViewModel: SavedReadingsViewModel = viewModel()
+            val darkTheme = savedViewModel.darkTheme
 
-            TempSafeTheme(darkTheme = savedViewModel.darkTheme) {
+            SideEffect {
+                enableEdgeToEdge(
+                    statusBarStyle = SystemBarStyle.auto(
+                        lightScrim = Color.TRANSPARENT,
+                        darkScrim = Color.TRANSPARENT,
+                        detectDarkMode = { darkTheme }
+                    ),
+                    navigationBarStyle = SystemBarStyle.auto(
+                        // Keep the standard contrast backgrounds on older Android versions.
+                        lightScrim = Color.argb(0xe6, 0xff, 0xff, 0xff),
+                        darkScrim = Color.argb(0x80, 0x1b, 0x1b, 0x1b),
+                        detectDarkMode = { darkTheme }
+                    )
+                )
+            }
+
+            TempSafeTheme(darkTheme = darkTheme) {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     NavHost(
                         navController = navController,
