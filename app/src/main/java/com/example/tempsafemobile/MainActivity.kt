@@ -39,6 +39,7 @@ class MainActivity : ComponentActivity() {
                             DashboardScreen(
                                 reading = dashboardViewModel.reading,
                                 onNextSample = dashboardViewModel::showNextSample,
+                                onSaveReading = savedViewModel::saveReading,
                                 onOpenSavedReadings = {
                                     navController.navigate("saved")
                                 },
