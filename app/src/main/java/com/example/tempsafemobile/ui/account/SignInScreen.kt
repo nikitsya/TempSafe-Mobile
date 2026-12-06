@@ -20,7 +20,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.material3.Icon
+import androidx.compose.ui.res.painterResource
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -41,29 +43,37 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.tempsafemobile.R
+import com.example.tempsafemobile.ui.BackButton
 import com.example.tempsafemobile.ui.theme.TempSafeTheme
 
 @Composable
 fun SignInScreen(
     state: SignInState,
     onSignIn: (String, String) -> Unit,
-    onSignOut: () -> Unit,
-    onBack: () -> Unit,
+    onSignOut: () -> Unit = {},
+    onBack: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
-    val returnAfterSignIn = rememberSaveable { state.account == null }
-    LaunchedEffect(state.account) {
-        if (returnAfterSignIn && state.account != null) onBack()
-    }
-
     Box(modifier = modifier.fillMaxSize().imePadding(), contentAlignment = Alignment.TopCenter) {
         Column(
             modifier = Modifier.widthIn(max = 560.dp).fillMaxWidth()
                 .verticalScroll(rememberScrollState()).padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            TextButton(onClick = onBack) { Text(stringResource(R.string.back_to_dashboard)) }
-            Text(stringResource(R.string.account_title), style = MaterialTheme.typography.headlineMedium)
+            if (state.account == null) {
+                Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.primaryContainer) {
+                    Icon(
+                        painterResource(R.drawable.ic_demo_container), contentDescription = null,
+                        modifier = Modifier.padding(14.dp).size(36.dp)
+                    )
+                }
+                Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineLarge)
+            } else {
+                if (onBack != null) {
+                    BackButton(onClick = onBack)
+                }
+                Text(stringResource(R.string.account_title), style = MaterialTheme.typography.headlineMedium)
+            }
 
             if (state.busy) {
                 LinearProgressIndicator(modifier = Modifier.fillMaxWidth())

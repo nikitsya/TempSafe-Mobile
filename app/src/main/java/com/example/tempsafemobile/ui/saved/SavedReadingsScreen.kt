@@ -14,6 +14,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.tempsafemobile.R
+import com.example.tempsafemobile.ui.BackButton
 import com.example.tempsafemobile.model.TemperatureReading
 import com.example.tempsafemobile.ui.theme.TempSafeTheme
 import java.text.DateFormat
@@ -31,7 +32,7 @@ fun SavedReadingsScreen(
 ) {
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         Column(modifier = Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(24.dp)) {
-            TextButton(onClick = onBack) { Text(stringResource(R.string.back_to_dashboard)) }
+            BackButton(onClick = onBack)
             Text(stringResource(R.string.saved_readings_title), style = MaterialTheme.typography.headlineMedium)
             Spacer(Modifier.height(16.dp))
             if (hasError) {

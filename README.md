@@ -27,8 +27,8 @@ Room for later offline viewing.
 Open the project in Android Studio, let Gradle sync, and run the `app`
 configuration on an Android device or emulator.
 
-Select **Sign in** on the dashboard using an existing
+The app opens with a sign-in form. Use an existing
 account from `tempsafe.app`. Passwords are not saved. The session stays in memory
 and survives screen navigation and rotation; restarting the app process requires
-signing in again. Successful sign-in returns to the dashboard and loads the
+signing in again. Successful sign-in opens the dashboard and loads the
 latest available reading. Open **TempSafe account** to view the account or sign out.

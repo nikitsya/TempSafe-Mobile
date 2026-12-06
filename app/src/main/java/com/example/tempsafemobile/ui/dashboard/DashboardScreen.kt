@@ -49,7 +49,6 @@ import java.util.Locale
 @Composable
 fun DashboardScreen(
     state: DashboardState,
-    signedIn: Boolean,
     boxId: String?,
     onSaveReading: (TemperatureReading) -> Unit,
     onOpenSavedReadings: () -> Unit,
@@ -82,13 +81,6 @@ fun DashboardScreen(
                     .padding(24.dp)
             ) {
                 when {
-                    !signedIn -> {
-                        Text(stringResource(R.string.dashboard_sign_in))
-                        Spacer(Modifier.height(16.dp))
-                        Button(onClick = onOpenAccount, modifier = Modifier.fillMaxWidth()) {
-                            Text(stringResource(R.string.account_sign_in))
-                        }
-                    }
                     boxId == null -> Text(stringResource(R.string.account_no_containers))
                     else -> {
                         val reading = state.reading?.takeIf { it.boxId == boxId }
@@ -233,7 +225,6 @@ private fun DashboardScreenPreview() {
                 state = DashboardState(
                     reading = LatestReading("preview", "TS-01", 22.4, 1796551200000L, ReadingFreshness.STALE)
                 ),
-                signedIn = true,
                 boxId = "TS-01",
                 onSaveReading = {},
                 onOpenSavedReadings = {},

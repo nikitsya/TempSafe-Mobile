@@ -78,26 +78,15 @@ class DashboardScreenTest {
         compose.onNodeWithText("Save reading").performScrollTo().assertIsNotEnabled()
     }
 
-    @Test
-    fun signedOutScreenHidesCachedDataAndOffersSignIn() {
-        show(DashboardState(reading = reading), signedIn = false)
-        compose.onNodeWithText("Sign in").assertIsDisplayed()
-        compose.onNodeWithText("22.4 °C").assertDoesNotExist()
-        compose.onNodeWithText("Save reading").assertDoesNotExist()
-        compose.onNodeWithText("Saved readings").assertIsDisplayed()
-        screenshot("dashboard-signed-out.png")
-    }
-
     private fun show(
         state: DashboardState,
-        signedIn: Boolean = true,
         onSave: (TemperatureReading) -> Unit = {}
     ) {
         compose.setContent {
             TempSafeTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     DashboardScreen(
-                        state, signedIn, "TS-01", onSave,
+                        state, "TS-01", onSave,
                         onOpenSavedReadings = {}, onOpenSettings = {},
                         onOpenAbout = {}, onOpenAccount = {}
                     )

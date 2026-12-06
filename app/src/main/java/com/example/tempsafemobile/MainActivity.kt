@@ -8,6 +8,11 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -33,7 +38,6 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            val navController = rememberNavController()
             val dashboardViewModel: DashboardViewModel = viewModel()
             val savedViewModel: SavedReadingsViewModel = viewModel()
             val signInViewModel: SignInViewModel = viewModel()
@@ -56,15 +60,25 @@ class MainActivity : ComponentActivity() {
             }
 
             TempSafeTheme(darkTheme = darkTheme) {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                val messages = remember { SnackbarHostState() }
+                Scaffold(modifier = Modifier.fillMaxSize(), snackbarHost = { SnackbarHost(messages) }) { innerPadding ->
+                    val account = signInViewModel.state.account
+                    if (account == null) {
+                        SignInScreen(
+                            state = signInViewModel.state,
+                            onSignIn = signInViewModel::signIn,
+                            modifier = Modifier.padding(innerPadding)
+                        )
+                        return@Scaffold
+                    }
+                    val navController = rememberNavController()
                     NavHost(
                         navController = navController,
                         startDestination = "dashboard",
                         modifier = Modifier.padding(innerPadding)
                     ) {
                         composable("dashboard") { entry ->
-                            val account = signInViewModel.state.account
-                            val boxId = account?.boxIds?.firstOrNull()
+                            val boxId = account.boxIds.firstOrNull()
                             val accountBusy = signInViewModel.state.busy
                             LaunchedEffect(account, accountBusy, entry) {
                                 if (boxId == null || accountBusy) {
@@ -77,11 +91,19 @@ class MainActivity : ComponentActivity() {
                                     }
                                 }
                             }
+                            val scope = rememberCoroutineScope()
                             DashboardScreen(
                                 state = dashboardViewModel.state,
-                                signedIn = account != null,
                                 boxId = boxId,
-                                onSaveReading = savedViewModel::saveReading,
+                                onSaveReading = { reading ->
+                                    savedViewModel.saveReading(reading) { saved ->
+                                        scope.launch {
+                                            messages.currentSnackbarData?.dismiss()
+                                            val message = if (saved) R.string.reading_saved else R.string.reading_save_failed
+                                            messages.showSnackbar(getString(message))
+                                        }
+                                    }
+                                },
                                 onOpenSavedReadings = {
                                     navController.navigate("saved")
                                 },

@@ -14,6 +14,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.tempsafemobile.R
+import com.example.tempsafemobile.ui.BackButton
 import com.example.tempsafemobile.ui.theme.TempSafeTheme
 
 @Composable
@@ -28,7 +29,7 @@ fun SettingsScreen(
 ) {
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         Column(modifier = Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(24.dp)) {
-            TextButton(onClick = onBack) { Text(stringResource(R.string.back_to_dashboard)) }
+            BackButton(onClick = onBack)
             Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineMedium)
             Spacer(Modifier.height(16.dp))
             if (hasError) {
