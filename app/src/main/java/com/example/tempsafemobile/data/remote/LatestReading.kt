@@ -33,6 +33,7 @@ fun ReadingResponse?.toLatestReading(expectedBoxId: String): LatestReading {
         "valid" -> if (temperature == null || !temperature.isFinite() || temperature !in -40.0..80.0) {
             throw InvalidReadingResponse()
         }
+
         "sensor_error" -> if (temperature != null) throw InvalidReadingResponse()
         else -> throw InvalidReadingResponse()
     }
@@ -44,10 +45,12 @@ fun ReadingResponse?.toLatestReading(expectedBoxId: String): LatestReading {
         } catch (error: DateTimeParseException) {
             throw InvalidReadingResponse()
         }
+
         false -> {
             if (response.observedAt != null) throw InvalidReadingResponse()
             null
         }
+
         null -> throw InvalidReadingResponse()
     }
     val freshness = when (response.freshness) {
@@ -56,5 +59,12 @@ fun ReadingResponse?.toLatestReading(expectedBoxId: String): LatestReading {
         "unknown" -> ReadingFreshness.UNKNOWN
         else -> throw InvalidReadingResponse()
     }
-    return LatestReading(id, expectedBoxId, temperature, recordedAt, freshness, response.temperatureState)
+    return LatestReading(
+        id,
+        expectedBoxId,
+        temperature,
+        recordedAt,
+        freshness,
+        response.temperatureState
+    )
 }

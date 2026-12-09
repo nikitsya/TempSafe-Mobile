@@ -13,7 +13,7 @@ class SessionCookieJar(private val host: String) : CookieJar {
         if (!url.isHttps || url.host != host) return
         cookies.lastOrNull {
             it.name == "__Host-tempsafe_session" && it.secure && it.hostOnly &&
-                it.domain == host && it.path == "/"
+                    it.domain == host && it.path == "/"
         }?.let { session = it.takeIf { cookie -> cookie.expiresAt > System.currentTimeMillis() } }
     }
 

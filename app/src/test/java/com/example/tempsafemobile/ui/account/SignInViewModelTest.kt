@@ -174,10 +174,17 @@ class SignInViewModelTest {
         assertEquals(1, clearedSessions)
     }
 
-    private fun httpError(code: Int) = HttpException(Response.error<Unit>(code, "{}".toResponseBody()))
+    private fun httpError(code: Int) =
+        HttpException(Response.error<Unit>(code, "{}".toResponseBody()))
 
     private class FakeService : TempSafeService {
-        override suspend fun history(boxId: String, start: String, end: String, before: Long?, limit: Int): List<ReadingResponse> = error("Unused in this test")
+        override suspend fun history(
+            boxId: String,
+            start: String,
+            end: String,
+            before: Long?,
+            limit: Int
+        ): List<ReadingResponse> = error("Unused in this test")
 
         val calls = mutableListOf<String>()
         var credentials: SignInRequest? = null
@@ -205,6 +212,7 @@ class SignInViewModelTest {
             signOutFailure?.let { throw it }
         }
 
-        override suspend fun latestReading(boxId: String): ReadingResponse = error("Not used during sign-in")
+        override suspend fun latestReading(boxId: String): ReadingResponse =
+            error("Not used during sign-in")
     }
 }

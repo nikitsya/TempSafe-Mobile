@@ -1,14 +1,10 @@
 package com.example.tempsafemobile.ui.dashboard
 
 import android.graphics.Bitmap
-import androidx.compose.runtime.mutableStateListOf
-import androidx.compose.runtime.mutableStateOf
-import com.example.tempsafemobile.ui.saved.SavedReadingsScreen
-import com.example.tempsafemobile.ui.alerts.AlertHistory
-import com.example.tempsafemobile.ui.alerts.AlertsContent
-import java.time.Instant
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.assertIsDisplayed
@@ -24,12 +20,16 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.example.tempsafemobile.data.remote.LatestReading
 import com.example.tempsafemobile.data.remote.ReadingFreshness
 import com.example.tempsafemobile.model.TemperatureReading
+import com.example.tempsafemobile.ui.alerts.AlertHistory
+import com.example.tempsafemobile.ui.alerts.AlertsContent
+import com.example.tempsafemobile.ui.saved.SavedReadingsScreen
 import com.example.tempsafemobile.ui.theme.TempSafeTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import java.io.File
 import java.text.DateFormat
+import java.time.Instant
 import java.util.Date
 import java.util.Locale
 
@@ -79,7 +79,14 @@ class DashboardScreenTest {
 
     @Test
     fun unknownTimeIsExplicitAndCannotBeSaved() {
-        show(DashboardState(reading = reading.copy(recordedAt = null, freshness = ReadingFreshness.UNKNOWN)))
+        show(
+            DashboardState(
+                reading = reading.copy(
+                    recordedAt = null,
+                    freshness = ReadingFreshness.UNKNOWN
+                )
+            )
+        )
         compose.onNodeWithText("22.4 °C").assertIsDisplayed()
         compose.onNodeWithText("Measurement time unavailable").assertIsDisplayed()
         compose.onNodeWithContentDescription("Save reading").performScrollTo().assertIsNotEnabled()
@@ -93,10 +100,18 @@ class DashboardScreenTest {
             TempSafeTheme(darkTheme = true) {
                 Surface(Modifier.fillMaxSize()) {
                     if (viewingList.value) {
-                        SavedReadingsScreen(saved, { saved.remove(it) }, { viewingList.value = false })
+                        SavedReadingsScreen(
+                            saved,
+                            { saved.remove(it) },
+                            { viewingList.value = false })
                     } else {
-                        DashboardScreen(DashboardState(reading), reading.boxId,
-                            onBookmarkChange = { item, checked -> if (checked) saved.add(item) else saved.remove(item) }, onOpenAlerts = {},
+                        DashboardScreen(
+                            DashboardState(reading), reading.boxId,
+                            onBookmarkChange = { item, checked ->
+                                if (checked) saved.add(item) else saved.remove(
+                                    item
+                                )
+                            }, onOpenAlerts = {},
                             onOpenSavedReadings = { viewingList.value = true },
                             onOpenAbout = {}, onOpenSettings = {}, onOpenAccount = {},
                             isReadingSaved = saved.any { it.id == reading.id })
@@ -121,7 +136,8 @@ class DashboardScreenTest {
 
     @Test
     fun alertsDistinguishMissingMeasurementsFromADayWithoutAlerts() {
-        val history = mutableStateOf(AlertHistory(emptyList(), false, Instant.parse("2026-12-06T11:45:00Z")))
+        val history =
+            mutableStateOf(AlertHistory(emptyList(), false, Instant.parse("2026-12-06T11:45:00Z")))
         compose.setContent {
             TempSafeTheme(darkTheme = true) {
                 Surface(Modifier.fillMaxSize()) {
@@ -155,13 +171,14 @@ class DashboardScreenTest {
     }
 
     private fun recordedAt(): String = "Recorded " +
-        DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.MEDIUM, Locale.UK)
-            .format(Date(reading.recordedAt!!))
+            DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.MEDIUM, Locale.UK)
+                .format(Date(reading.recordedAt!!))
 
     private fun screenshot(name: String) {
         val cache = InstrumentationRegistry.getInstrumentation().targetContext.cacheDir
         File(cache, name).outputStream().use {
-            compose.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it)
+            compose.onRoot().captureToImage().asAndroidBitmap()
+                .compress(Bitmap.CompressFormat.PNG, 100, it)
         }
     }
 }

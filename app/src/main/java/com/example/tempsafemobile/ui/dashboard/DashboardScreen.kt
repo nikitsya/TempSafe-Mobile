@@ -3,27 +3,25 @@ package com.example.tempsafemobile.ui.dashboard
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.material3.Icon
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.foundation.layout.Row
-import androidx.compose.material3.IconButton
-import androidx.compose.ui.graphics.Color
-import androidx.compose.material3.LocalContentColor
-import com.example.tempsafemobile.ui.readingStyle
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -31,6 +29,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -41,6 +40,7 @@ import com.example.tempsafemobile.R
 import com.example.tempsafemobile.data.remote.LatestReading
 import com.example.tempsafemobile.data.remote.ReadingFreshness
 import com.example.tempsafemobile.model.TemperatureReading
+import com.example.tempsafemobile.ui.readingStyle
 import com.example.tempsafemobile.ui.theme.TempSafeTheme
 import java.text.DateFormat
 import java.util.Date
@@ -67,7 +67,10 @@ fun DashboardScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 16.dp)
         ) {
-            Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
                 Text(
                     stringResource(R.string.dashboard_brand),
                     modifier = Modifier.weight(1f),
@@ -86,14 +89,27 @@ fun DashboardScreen(
                 val reading = state.reading?.takeIf { it.boxId == boxId }
                 val savedReading = reading?.toSavedReading()
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(painterResource(R.drawable.ic_demo_container), null,
-                        modifier = Modifier.size(36.dp), tint = MaterialTheme.colorScheme.primary)
-                    Text(stringResource(R.string.container_label, boxId),
-                        modifier = Modifier.weight(1f).padding(start = 8.dp),
-                        style = MaterialTheme.typography.titleMedium)
+                    Icon(
+                        painterResource(R.drawable.ic_demo_container), null,
+                        modifier = Modifier.size(36.dp), tint = MaterialTheme.colorScheme.primary
+                    )
+                    Text(
+                        stringResource(R.string.container_label, boxId),
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(start = 8.dp),
+                        style = MaterialTheme.typography.titleMedium
+                    )
                     androidx.compose.material3.IconToggleButton(
                         checked = isReadingSaved,
-                        onCheckedChange = { checked -> savedReading?.let { onBookmarkChange(it, checked) } },
+                        onCheckedChange = { checked ->
+                            savedReading?.let {
+                                onBookmarkChange(
+                                    it,
+                                    checked
+                                )
+                            }
+                        },
                         enabled = savedReading != null
                     ) {
                         Icon(
@@ -113,7 +129,10 @@ fun DashboardScreen(
                     Text(stringResource(R.string.reading_loading))
                 }
                 state.problem?.let { problem ->
-                    Text(stringResource(problem.messageResource()), color = MaterialTheme.colorScheme.error)
+                    Text(
+                        stringResource(problem.messageResource()),
+                        color = MaterialTheme.colorScheme.error
+                    )
                     if (reading != null) Text(stringResource(R.string.reading_showing_previous))
                 }
             }
@@ -122,7 +141,11 @@ fun DashboardScreen(
             if (boxId != null) {
                 DashboardLink(R.drawable.ic_alert_history, R.string.alerts_today, onOpenAlerts)
             }
-            DashboardLink(R.drawable.ic_reading_history, R.string.saved_readings_title, onOpenSavedReadings)
+            DashboardLink(
+                R.drawable.ic_reading_history,
+                R.string.saved_readings_title,
+                onOpenSavedReadings
+            )
 
         }
     }
@@ -131,20 +154,34 @@ fun DashboardScreen(
 @Composable
 private fun DashboardLink(icon: Int, label: Int, open: () -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().clickable(onClick = open).heightIn(min = 64.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = open)
+            .heightIn(min = 64.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Icon(painterResource(icon), null, tint = MaterialTheme.colorScheme.primary)
-        Text(stringResource(label), modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-        Icon(painterResource(R.drawable.ic_open_readings), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(
+            stringResource(label),
+            modifier = Modifier.weight(1f),
+            style = MaterialTheme.typography.titleMedium
+        )
+        Icon(
+            painterResource(R.drawable.ic_open_readings),
+            null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }
 
 @Composable
 private fun DashboardAction(icon: Int, label: Int, onClick: () -> Unit) {
     IconButton(onClick = onClick) {
-        androidx.compose.material3.Icon(painterResource(icon), contentDescription = stringResource(label))
+        androidx.compose.material3.Icon(
+            painterResource(icon),
+            contentDescription = stringResource(label)
+        )
     }
 }
 
@@ -171,7 +208,11 @@ private fun ReadingSummary(reading: LatestReading) {
                 textAlign = TextAlign.Start
             )
             if (label != null) {
-                Text(stringResource(label), color = colour, style = MaterialTheme.typography.titleSmall)
+                Text(
+                    stringResource(label),
+                    color = colour,
+                    style = MaterialTheme.typography.titleSmall
+                )
             }
         } else {
             Text(
@@ -209,7 +250,13 @@ private fun DashboardScreenPreview() {
         Surface {
             DashboardScreen(
                 state = DashboardState(
-                    reading = LatestReading("preview", "TS-01", 22.4, 1796551200000L, ReadingFreshness.STALE)
+                    reading = LatestReading(
+                        "preview",
+                        "TS-01",
+                        22.4,
+                        1796551200000L,
+                        ReadingFreshness.STALE
+                    )
                 ),
                 boxId = "TS-01",
                 onBookmarkChange = { _, _ -> },

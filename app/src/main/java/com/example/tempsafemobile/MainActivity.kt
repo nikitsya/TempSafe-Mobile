@@ -8,14 +8,13 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import kotlinx.coroutines.launch
-import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.repeatOnLifecycle
@@ -32,6 +31,7 @@ import com.example.tempsafemobile.ui.dashboard.DashboardScreen
 import com.example.tempsafemobile.ui.dashboard.DashboardViewModel
 import com.example.tempsafemobile.ui.saved.SavedReadingsViewModel
 import com.example.tempsafemobile.ui.theme.TempSafeTheme
+import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -61,7 +61,9 @@ class MainActivity : ComponentActivity() {
 
             TempSafeTheme(darkTheme = darkTheme) {
                 val messages = remember { SnackbarHostState() }
-                Scaffold(modifier = Modifier.fillMaxSize(), snackbarHost = { SnackbarHost(messages) }) { innerPadding ->
+                Scaffold(
+                    modifier = Modifier.fillMaxSize(),
+                    snackbarHost = { SnackbarHost(messages) }) { innerPadding ->
                     val account = signInViewModel.state.account
                     if (account == null) {
                         SignInScreen(
@@ -92,11 +94,14 @@ class MainActivity : ComponentActivity() {
                                 }
                             }
                             val latest = dashboardViewModel.state.reading
-                            val saved = savedViewModel.readings.firstOrNull { it.id == latest?.id && it.boxId == boxId }
+                            val saved =
+                                savedViewModel.readings.firstOrNull { it.id == latest?.id && it.boxId == boxId }
                             LaunchedEffect(latest, saved) {
                                 if (saved != null && saved.temperatureState == null &&
-                                    latest?.temperatureState in setOf("Normal", "Warning", "Alert")) {
-                                    latest?.toSavedReading()?.let { savedViewModel.fillMissingStatus(it) }
+                                    latest?.temperatureState in setOf("Normal", "Warning", "Alert")
+                                ) {
+                                    latest?.toSavedReading()
+                                        ?.let { savedViewModel.fillMissingStatus(it) }
                                 }
                             }
                             val scope = rememberCoroutineScope()
@@ -143,11 +148,15 @@ class MainActivity : ComponentActivity() {
                         }
 
                         composable("saved") {
-                            SavedReadingsDestination(viewModel = savedViewModel, onBack = { navController.popBackStack() })
+                            SavedReadingsDestination(
+                                viewModel = savedViewModel,
+                                onBack = { navController.popBackStack() })
                         }
 
                         composable("settings") {
-                            SettingsDestination(viewModel = savedViewModel, onBack = { navController.popBackStack() })
+                            SettingsDestination(
+                                viewModel = savedViewModel,
+                                onBack = { navController.popBackStack() })
                         }
 
                         composable("about") {

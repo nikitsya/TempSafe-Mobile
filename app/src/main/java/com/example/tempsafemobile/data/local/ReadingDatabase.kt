@@ -9,9 +9,9 @@ import androidx.room.OnConflictStrategy
 import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.Room
+import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
-import androidx.room.RoomDatabase
 import com.example.tempsafemobile.model.TemperatureReading
 import kotlinx.coroutines.flow.Flow
 
@@ -24,11 +24,17 @@ data class ReadingEntity(
     val imageUrl: String?,
     val temperatureState: String?
 ) {
-    fun toReading() = TemperatureReading(id, boxId, timestamp, temperatureC, imageUrl, temperatureState)
+    fun toReading() =
+        TemperatureReading(id, boxId, timestamp, temperatureC, imageUrl, temperatureState)
 
     companion object {
         fun fromReading(reading: TemperatureReading) = ReadingEntity(
-            reading.id, reading.boxId, reading.timestamp, reading.temperatureC, reading.imageUrl, reading.temperatureState
+            reading.id,
+            reading.boxId,
+            reading.timestamp,
+            reading.temperatureC,
+            reading.imageUrl,
+            reading.temperatureState
         )
     }
 }
@@ -44,10 +50,18 @@ interface ReadingDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun importReadings(readings: List<ReadingEntity>)
 
-    @Query("""UPDATE readings SET temperatureState = :status
+    @Query(
+        """UPDATE readings SET temperatureState = :status
         WHERE id = :id AND boxId = :boxId AND timestamp = :time AND temperatureC = :temperature
-        AND temperatureState IS NULL""")
-    suspend fun fillMissingStatus(id: String, boxId: String, time: Long, temperature: Double, status: String)
+        AND temperatureState IS NULL"""
+    )
+    suspend fun fillMissingStatus(
+        id: String,
+        boxId: String,
+        time: Long,
+        temperature: Double,
+        status: String
+    )
 
     @Query("DELETE FROM readings WHERE id = :id")
     suspend fun delete(id: String)
@@ -64,7 +78,8 @@ abstract class ReadingDatabase : RoomDatabase() {
             }
         }
 
-        @Volatile private var instance: ReadingDatabase? = null
+        @Volatile
+        private var instance: ReadingDatabase? = null
 
         fun getInstance(context: Context): ReadingDatabase = instance ?: synchronized(this) {
             instance ?: Room.databaseBuilder(

@@ -1,7 +1,9 @@
 package com.example.tempsafemobile.ui.alerts
 
 import com.example.tempsafemobile.data.remote.ReadingResponse
-import org.junit.Assert.*
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.Instant
 
@@ -14,8 +16,10 @@ class AlertHistoryTest {
 
     @Test
     fun groupsContinuousAlertsAndSplitsAtWarningsOrReportingGaps() {
-        val rows = listOf(reading(0, "Alert"), reading(90, "Alert"), reading(95, "Warning"),
-            reading(100, "Alert"), reading(195, "Alert"))
+        val rows = listOf(
+            reading(0, "Alert"), reading(90, "Alert"), reading(95, "Warning"),
+            reading(100, "Alert"), reading(195, "Alert")
+        )
         val episodes = groupAlerts(rows, start.plusSeconds(210)).episodes
         assertEquals(3, episodes.size)
         assertTrue(episodes.first().ongoing)

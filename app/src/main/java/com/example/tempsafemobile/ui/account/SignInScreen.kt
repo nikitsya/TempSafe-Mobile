@@ -7,12 +7,14 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -20,9 +22,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.material3.Icon
-import androidx.compose.ui.res.painterResource
-import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -32,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -54,25 +54,41 @@ fun SignInScreen(
     onBack: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
-    Box(modifier = modifier.fillMaxSize().imePadding(), contentAlignment = Alignment.TopCenter) {
+    Box(modifier = modifier
+        .fillMaxSize()
+        .imePadding(), contentAlignment = Alignment.TopCenter) {
         Column(
-            modifier = Modifier.widthIn(max = 560.dp).fillMaxWidth()
-                .verticalScroll(rememberScrollState()).padding(24.dp),
+            modifier = Modifier
+                .widthIn(max = 560.dp)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             if (state.account == null) {
-                Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.primaryContainer) {
+                Surface(
+                    shape = MaterialTheme.shapes.large,
+                    color = MaterialTheme.colorScheme.primaryContainer
+                ) {
                     Icon(
                         painterResource(R.drawable.ic_demo_container), contentDescription = null,
-                        modifier = Modifier.padding(14.dp).size(36.dp)
+                        modifier = Modifier
+                            .padding(14.dp)
+                            .size(36.dp)
                     )
                 }
-                Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineLarge)
+                Text(
+                    stringResource(R.string.app_name),
+                    style = MaterialTheme.typography.headlineLarge
+                )
             } else {
                 if (onBack != null) {
                     BackButton(onClick = onBack)
                 }
-                Text(stringResource(R.string.account_title), style = MaterialTheme.typography.headlineMedium)
+                Text(
+                    stringResource(R.string.account_title),
+                    style = MaterialTheme.typography.headlineMedium
+                )
             }
 
             if (state.busy) {
@@ -98,9 +114,16 @@ fun SignInScreen(
                 )
                 Text(
                     if (account.boxIds.isEmpty()) stringResource(R.string.account_no_containers)
-                    else stringResource(R.string.account_containers, account.boxIds.joinToString(", "))
+                    else stringResource(
+                        R.string.account_containers,
+                        account.boxIds.joinToString(", ")
+                    )
                 )
-                Button(onClick = onSignOut, enabled = !state.busy, modifier = Modifier.fillMaxWidth()) {
+                Button(
+                    onClick = onSignOut,
+                    enabled = !state.busy,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
                     Text(stringResource(R.string.account_sign_out))
                 }
             }
@@ -148,7 +171,10 @@ private fun SignInForm(busy: Boolean, onSignIn: (String, String) -> Unit) {
                 Text(stringResource(if (showPassword) R.string.account_hide_password else R.string.account_show_password))
             }
         },
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
+        keyboardOptions = KeyboardOptions(
+            keyboardType = KeyboardType.Password,
+            imeAction = ImeAction.Done
+        ),
         keyboardActions = KeyboardActions(onDone = { submit() }),
         modifier = Modifier.fillMaxWidth()
     )

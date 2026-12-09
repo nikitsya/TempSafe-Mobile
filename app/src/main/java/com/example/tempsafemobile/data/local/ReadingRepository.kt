@@ -18,7 +18,8 @@ class ReadingRepository(context: Context) {
 
     suspend fun prepare() = migrationLock.withLock {
         if (!migrationComplete) {
-            val preferences = appContext.getSharedPreferences("tempsafe_preferences", Context.MODE_PRIVATE)
+            val preferences =
+                appContext.getSharedPreferences("tempsafe_preferences", Context.MODE_PRIVATE)
             if (!preferences.getBoolean("room_migration_complete", false)) {
                 val oldReadings = withContext(Dispatchers.IO) {
                     LocalPreferences(appContext).getReadings(failOnInvalidData = true)
@@ -40,7 +41,13 @@ class ReadingRepository(context: Context) {
     suspend fun fillMissingStatus(reading: TemperatureReading) {
         val status = reading.temperatureState ?: return
         prepare()
-        dao.fillMissingStatus(reading.id, reading.boxId, reading.timestamp, reading.temperatureC, status)
+        dao.fillMissingStatus(
+            reading.id,
+            reading.boxId,
+            reading.timestamp,
+            reading.temperatureC,
+            status
+        )
     }
 
     suspend fun delete(id: String) {

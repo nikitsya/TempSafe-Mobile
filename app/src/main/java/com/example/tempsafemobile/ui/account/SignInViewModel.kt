@@ -45,11 +45,13 @@ class SignInViewModel(
             } catch (error: CancellationException) {
                 throw error
             } catch (error: HttpException) {
-                state = SignInState(error = when {
-                    error.code() == 401 && !credentialsAccepted -> SignInError.CREDENTIALS
-                    error.code() == 401 -> SignInError.SESSION
-                    else -> SignInError.SERVER
-                })
+                state = SignInState(
+                    error = when {
+                        error.code() == 401 && !credentialsAccepted -> SignInError.CREDENTIALS
+                        error.code() == 401 -> SignInError.SESSION
+                        else -> SignInError.SERVER
+                    }
+                )
             } catch (error: IOException) {
                 state = SignInState(error = SignInError.CONNECTION)
             } catch (error: JsonParseException) {
@@ -90,7 +92,8 @@ class SignInViewModel(
     }
 
     private fun validateAccount(response: AccountResponse?): SignedInAccount {
-        val username = response?.username?.takeIf { it.isNotBlank() } ?: throw InvalidAccountResponse()
+        val username =
+            response?.username?.takeIf { it.isNotBlank() } ?: throw InvalidAccountResponse()
         val boxes = response.boxIds?.map { box ->
             box?.takeIf { it.isNotBlank() } ?: throw InvalidAccountResponse()
         } ?: throw InvalidAccountResponse()

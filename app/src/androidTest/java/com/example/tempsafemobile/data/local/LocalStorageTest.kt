@@ -40,7 +40,8 @@ class LocalStorageTest {
     @Test
     fun roomKeepsReadingAfterDatabaseIsReopened() = runBlocking {
         val name = "test_readings_${UUID.randomUUID()}.db"
-        val reading = TemperatureReading("persistent-test", "box", 1234L, 4.5, temperatureState = "Warning")
+        val reading =
+            TemperatureReading("persistent-test", "box", 1234L, 4.5, temperatureState = "Warning")
         try {
             val first = Room.databaseBuilder(context, ReadingDatabase::class.java, name).build()
             try {

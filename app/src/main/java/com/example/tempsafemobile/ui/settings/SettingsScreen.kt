@@ -1,6 +1,15 @@
 package com.example.tempsafemobile.ui.settings
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
@@ -28,26 +37,40 @@ fun SettingsScreen(
     onErrorAction: () -> Unit = {}
 ) {
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-        Column(modifier = Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(24.dp)) {
+        Column(modifier = Modifier
+            .widthIn(max = 560.dp)
+            .fillMaxWidth()
+            .padding(24.dp)) {
             BackButton(onClick = onBack)
-            Text(stringResource(R.string.settings_title), style = MaterialTheme.typography.headlineMedium)
+            Text(
+                stringResource(R.string.settings_title),
+                style = MaterialTheme.typography.headlineMedium
+            )
             Spacer(Modifier.height(16.dp))
             if (hasError) {
-                Text(stringResource(R.string.theme_storage_error), color = MaterialTheme.colorScheme.error)
+                Text(
+                    stringResource(R.string.theme_storage_error),
+                    color = MaterialTheme.colorScheme.error
+                )
                 TextButton(onClick = onErrorAction) {
                     Text(stringResource(if (loadingFailed) R.string.storage_error_retry else R.string.storage_error_dismiss))
                 }
             }
             Row(
-                modifier = Modifier.fillMaxWidth().toggleable(
-                    value = darkTheme,
-                    role = Role.Switch,
-                    onValueChange = onDarkThemeChange
-                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .toggleable(
+                        value = darkTheme,
+                        role = Role.Switch,
+                        onValueChange = onDarkThemeChange
+                    ),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text(stringResource(R.string.settings_dark_theme), style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    stringResource(R.string.settings_dark_theme),
+                    style = MaterialTheme.typography.bodyLarge
+                )
                 Switch(checked = darkTheme, onCheckedChange = null)
             }
         }

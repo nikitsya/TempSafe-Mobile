@@ -52,6 +52,7 @@ class DashboardViewModel(
                             sessionExpired = true
                             DashboardState()
                         }
+
                         403, 404 -> DashboardState(problem = ReadingProblem.NO_READINGS)
                         else -> state.copy(loading = false, problem = ReadingProblem.SERVER)
                     }

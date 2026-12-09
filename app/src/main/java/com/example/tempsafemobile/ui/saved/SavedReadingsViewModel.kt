@@ -75,7 +75,11 @@ class SavedReadingsViewModel(application: Application) : AndroidViewModel(applic
         }
     }
 
-    fun setReadingSaved(reading: TemperatureReading, save: Boolean, onResult: (Boolean) -> Unit = {}) {
+    fun setReadingSaved(
+        reading: TemperatureReading,
+        save: Boolean,
+        onResult: (Boolean) -> Unit = {}
+    ) {
         viewModelScope.launch {
             val succeeded = try {
                 if (save) storage.save(reading) else storage.delete(reading.id)
@@ -120,6 +124,11 @@ class SavedReadingsViewModel(application: Application) : AndroidViewModel(applic
         }
     }
 
-    fun dismissReadingsError() { readingsError = false }
-    fun dismissThemeError() { themeError = false }
+    fun dismissReadingsError() {
+        readingsError = false
+    }
+
+    fun dismissThemeError() {
+        themeError = false
+    }
 }
